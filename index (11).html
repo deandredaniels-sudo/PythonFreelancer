@@ -1,0 +1,1445 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Freelancer — Life Simulator v8.5</title><style>
+:root{font-family:system-ui,sans-serif;color:#e9eefb;background:#101725}*{box-sizing:border-box}body{margin:0}header{padding:14px 22px;background:#1c2940;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:22px;margin:0}button{cursor:pointer;background:#387de5;border:0;border-radius:8px;padding:10px 13px;color:white;font-weight:700}button:hover{filter:brightness(1.13)}button:disabled{opacity:.4;cursor:not-allowed}.shell{max-width:1120px;margin:auto;padding:18px}.panel{background:#1b2940;border:1px solid #344968;border-radius:14px;padding:18px;margin-bottom:14px}.hud{display:flex;gap:18px;flex-wrap:wrap}.hud strong{color:#6ce4ad}.office{height:330px;position:relative;background:linear-gradient(#384d65 0 66%,#84674e 66%);border:8px solid #28364c;border-radius:12px;overflow:hidden}.window{position:absolute;top:25px;left:35px;width:145px;height:95px;background:linear-gradient(#78b5e2,#cceaff);border:9px solid #d7dce5}.window:after{content:' ';position:absolute;left:58px;top:0;height:100%;border-left:6px solid #d7dce5}.desk{position:absolute;left:54%;top:52%;width:175px;height:75px;background:#ad7951;border:7px solid #5e4437;border-radius:9px}.monitor{position:absolute;left:59%;top:31%;width:85px;height:76px;background:#172034;border:8px solid #889caf;border-radius:8px;display:grid;place-items:center;font-size:28px}.plant{position:absolute;right:42px;top:44%;font-size:65px}.avatar{position:absolute;left:20%;top:69%;font-size:52px;transition:left .15s,top .15s;filter:drop-shadow(2px 4px 2px #333)}.tip{position:absolute;bottom:8px;left:12px;background:#172034cc;padding:6px 10px;border-radius:7px;font-size:13px}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.hide{display:none!important}.job{padding:14px;background:#253750;border-radius:10px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.job small{display:block;color:#bac8df;margin-top:5px}.editor{display:grid;grid-template-columns:1fr 1fr;gap:15px}@media(max-width:680px){.editor{grid-template-columns:1fr}.office{height:280px}}.blocks,.workspace{min-height:220px;background:#121d30;border-radius:10px;padding:12px}.block{display:block;width:100%;text-align:left;margin:7px 0;background:#386a9f;font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}.block.selected{background:#536278}.line{background:#275a70;padding:10px;margin:7px 0;border-radius:7px;font-family:ui-monospace,monospace;display:flex;justify-content:space-between;align-items:center;gap:5px}.line button{padding:4px 9px;background:#a74b58}.feedback{margin-top:12px;padding:12px;border-radius:8px;background:#263b56;white-space:pre-wrap}.success{border-left:4px solid #55d6a0}.error{border-left:4px solid #f29c77}.muted{color:#b7c8e3}.code{background:#0e1725;padding:12px;border-radius:8px;white-space:pre-wrap;overflow:auto;font-family:ui-monospace,monospace;font-size:13px}
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 70% 15%,#315d8b 0,#101725 55%);overflow:auto}.introCard{max-width:850px;width:100%;background:#1b2940;border:1px solid #5d769b;border-radius:24px;padding:clamp(22px,5vw,46px);box-shadow:0 30px 90px #0008}.eyebrow{color:#83e7bd;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.intro h2{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0}.intro p{color:#d0ddf0;line-height:1.65}.introGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.introGrid article{padding:16px;background:#263b56;border-radius:12px}.introGrid strong{display:block;margin:8px 0}.introGrid small{color:#c6d4e8;line-height:1.5}.introActions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.primary{font-size:17px;padding:15px 24px;background:#28a977}.disclaimer{font-size:12px;color:#aebdd2!important}.tag{display:inline-block;background:#344b6a;border-radius:20px;padding:4px 9px;font-size:12px;color:#d8e6fa}.jobBrand{font-size:12px;color:#88e4bf;font-weight:800;letter-spacing:.06em}.jobInfo{flex:1}.job{align-items:flex-start}.job button{white-space:nowrap}.skill{color:#a8c9ff!important}@media(max-width:600px){.introGrid{grid-template-columns:1fr}.job{flex-direction:column}.introCard{padding:22px}}
+
+/* Version 3: lively arcade-cozy art direction */
+:root{font-family:Inter,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f9f6ff;background:#16132e}body{background:radial-gradient(ellipse at 0 0,#45337b 0,transparent 35%),radial-gradient(ellipse at 100% 70%,#2a5871 0,transparent 38%),#16132e;min-height:100vh}button{background:linear-gradient(125deg,#7852ea,#a454f5);border:1px solid #c3a8ff66;border-radius:12px;box-shadow:0 4px 0 #2f2069;transition:transform .15s,filter .15s,box-shadow .15s}button:hover{transform:translateY(-1px);filter:brightness(1.1)}button:active{transform:translateY(2px);box-shadow:0 1px 0 #2f2069}button:focus-visible{outline:3px solid #ffc95b;outline-offset:3px}header{position:sticky;top:0;z-index:5;padding:15px clamp(15px,3vw,34px);background:#211943ee;border-bottom:2px solid #7852ea55;box-shadow:0 8px 30px #0b092366;backdrop-filter:blur(12px)}header h1{font-size:clamp(19px,2vw,25px);letter-spacing:-.035em}.logo-mark{display:inline-grid;place-items:center;background:#f4ce5c;border-radius:13px;padding:6px;margin-right:5px}.brand-pop{color:#facc70}.head-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.guide-trigger{font-size:13px;background:#2f2757;box-shadow:none;border:1px solid #9f8cda;padding:9px 12px}.hud{gap:12px}.hud span{background:#2e2959;border-radius:12px;padding:8px 11px;border:1px solid #6a5d9f;font-size:13px}.hud strong{color:#b0f8aa}.shell{max-width:1180px;padding:clamp(12px,3vw,28px)}.panel{background:linear-gradient(145deg,#2b2355,#29264f);border:1px solid #7965b0;border-radius:23px;padding:clamp(16px,3vw,27px);box-shadow:0 14px 35px #0b082833;margin-bottom:18px}.panel h2{margin:8px 0 12px;letter-spacing:-.04em;font-size:clamp(24px,3vw,33px)}.panel h3{margin:16px 0 6px}.eyebrow{color:#98f1cc;font-weight:900;font-size:11px;letter-spacing:.15em}.muted{color:#c8c4ea;line-height:1.6}.office-heading,.board-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.office-heading p{margin-top:0}.office-status{background:#ffcc6b;color:#38245b;border-radius:50px;padding:10px 16px;font-size:13px;font-weight:800}.office{height:370px;border:9px solid #1d1640;background:linear-gradient(to bottom,#7b77bd 0%,#a799e3 64%,#bd8b7f 64%,#b47078 100%);box-shadow:inset 0 12px 30px #322b6644,0 9px 0 #151131;border-radius:20px}.office:before{content:'';position:absolute;top:0;left:0;right:0;height:64%;background:repeating-linear-gradient(90deg,transparent 0 80px,#ffffff0c 80px 82px);pointer-events:none}.sun{position:absolute;top:48px;left:112px;width:51px;height:51px;border-radius:50%;background:#ffdf81;filter:blur(1px);box-shadow:0 0 36px 15px #ffdf8188;z-index:1}.window{left:6%;width:220px;height:127px;top:24px;background:linear-gradient(135deg,#65d4ff,#a0f9e7 58%,#e6faf7);border:10px solid #f7dfc5;box-shadow:0 8px 0 #6c5c8c;z-index:2}.window:after{left:50%;border-color:#f7dfc5}.picture{position:absolute;right:22%;top:28px;transform:rotate(5deg);padding:13px 22px;background:#312e66;border:8px solid #fedb78;border-radius:5px;color:#9ff1e0;font-family:monospace;font-size:21px;font-weight:bold;box-shadow:0 5px 0 #2f285866}.office-rug{position:absolute;bottom:5%;left:14%;width:69%;height:23%;border-radius:50%;background:#fa8bc8;box-shadow:inset 0 0 0 12px #fcb7df,0 7px 0 #78517c}.desk{left:55%;top:55%;width:210px;height:70px;border:7px solid #784067;background:#edab77;box-shadow:0 12px 0 #9b5b78;z-index:2}.monitor{left:60%;top:28%;height:94px;width:112px;border:9px solid #292754;background:#211f4d;box-shadow:0 0 0 5px #b1a4dd;z-index:3;font-size:38px}.coffee{position:absolute;top:53%;left:76%;font-size:29px;z-index:3}.plant{right:5%;top:43%;font-size:69px;z-index:3}.avatar{font-size:55px;z-index:4;filter:drop-shadow(2px 7px 1px #4b316b77)}.tip{color:#fff;background:#2c2455de;border:1px solid #c8b3fc9c;padding:8px 12px;font-weight:700}.controls{margin-top:22px}.primary{background:linear-gradient(110deg,#ffce65,#ff8e75);border:1px solid #fff1be;color:#3b285a;box-shadow:0 4px 0 #ab5272;font-size:15px;padding:13px 19px}.primary:hover{filter:brightness(1.07)}.career-label{font-weight:750;color:#ffc971;font-size:14px}.intro{background:radial-gradient(circle at 80% 15%,#7e3fd0 0,transparent 37%),radial-gradient(circle at 12% 80%,#27798a,transparent 45%),#171331}.introCard{background:linear-gradient(145deg,#39306c,#242149);border:2px solid #c09ae8;box-shadow:0 35px 100px #0c0a2bba;position:relative;overflow:hidden}.introCard:before{content:'✨';position:absolute;font-size:130px;right:-10px;top:-35px;opacity:.2;transform:rotate(-12deg)}.intro h2{position:relative;max-width:700px;font-size:clamp(31px,5.1vw,57px);background:linear-gradient(90deg,#fff0d1,#ffe192 50%,#ffb9d9);-webkit-background-clip:text;background-clip:text;color:transparent}.intro p{max-width:700px}.introGrid article{background:#514184;border:1px solid #ad90e4;padding:18px;box-shadow:0 6px 0 #241d4b}.introGrid article>span{font-size:29px}.introGrid strong{color:#fff5c5}.introGrid small{color:#f0eafa}.tag{background:#35645e;color:#e3fff0;border:1px solid #6db99e;padding:9px 13px}.job{background:linear-gradient(110deg,#42336e,#3a3667);border:1px solid #8b75b2;box-shadow:0 6px 0 #201b44;border-radius:16px;padding:17px 19px;margin:14px 0}.job:nth-child(3n+2){background:linear-gradient(110deg,#365879,#3b3f79)}.job:nth-child(3n+3){background:linear-gradient(110deg,#56406a,#593e6b)}.jobBrand{color:#ffcf78;font-size:13px}.job b{font-size:20px;display:block;margin:5px 0}.job small{color:#e2ddf4;font-size:13px;line-height:1.45}.job .skill{color:#b5f1de!important}.job button{background:linear-gradient(115deg,#ff9e72,#f078ad);border-color:#ffbdc9;box-shadow:0 4px 0 #87385f}.board-heading p{color:#ddd7f1;max-width:650px}.market-icon{font-size:48px;background:#6548a2;padding:13px 19px;border-radius:23px}.tiny{font-size:12px;margin-top:0}.editor{margin-top:22px}.blocks,.workspace{background:#17163a;border:2px dashed #7468b5;min-height:250px;border-radius:16px;padding:13px}.block-row{display:flex;align-items:stretch;gap:8px;margin:9px 0}.block{flex:1;width:auto;margin:0;background:linear-gradient(90deg,#376cb6,#5562c8);border:1px solid #81b4fa;border-radius:10px;box-shadow:0 3px 0 #1c346a;font-size:13px;line-height:1.5}.block-row:nth-child(3n+2) .block{background:linear-gradient(90deg,#048e8c,#1aa6a6);border-color:#74f0e3;box-shadow:0 3px 0 #0a535a}.block-row:nth-child(3n+3) .block{background:linear-gradient(90deg,#b456a9,#8956bb);border-color:#eca1e9;box-shadow:0 3px 0 #552664}.block.selected{opacity:.33}.block-info{flex:none;background:#fddd81;color:#463159;border:1px solid #fff5bd;box-shadow:0 3px 0 #ae8c4c;font-size:20px;width:43px;padding:4px}.keyword-panel{background:#3d386b;border:1px solid #9a82c9;border-radius:16px;padding:14px;margin-top:13px}.keyword-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.keyword-head span{color:#ffe39d;font-weight:800}.keyword-head small{color:#d4d1ef}.keyword-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.keyword-chip{font-size:12px;padding:8px 12px;background:#514688;border:1px solid #b4a4df;box-shadow:none;border-radius:30px}.keyword-chip:hover{background:#6858ab}.line{background:linear-gradient(90deg,#355d82,#30537d);border:1px solid #629cca;border-radius:9px;word-break:break-word;font-size:12px;white-space:pre-wrap}.line button{background:#a84779;box-shadow:none}.empty-workspace{color:#afa9d6;min-height:170px;display:grid;place-items:center;text-align:center;padding:20px}.code{background:#0d1230;border:1px solid #5d639c;border-radius:12px;color:#e5fae1;line-height:1.55}.feedback{background:#34305f;border:1px solid #7768ad;border-radius:13px;line-height:1.6}.success{border-left:6px solid #6ef0b9}.error{border-left:6px solid #ffb369}#run{background:linear-gradient(120deg,#26b99f,#198baf);box-shadow:0 4px 0 #0b5f76;border:1px solid #a2f3e3;margin:6px 0}.help-overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:17px;background:#120f2bd9;backdrop-filter:blur(7px)}.help-dialog{background:linear-gradient(145deg,#36316c,#222449);border:2px solid #bba2ed;border-radius:24px;padding:clamp(18px,3vw,28px);width:min(100%,620px);max-height:90vh;overflow:auto;box-shadow:0 30px 95px #070612b0}.help-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.help-top h2{font-size:clamp(25px,4vw,35px);margin:9px 0}.help-dialog p{color:#e7e4fc;line-height:1.65}.close-help{background:#625386;border:1px solid #b5a6d4;box-shadow:none;font-size:19px;padding:9px 14px}.example-head{color:#ffdd8e;font-weight:800;margin:20px 0 8px}.help-dialog pre{font-size:14px}.help-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.help-bottom p{color:#ffe298;max-width:400px;font-size:13px}.help-bottom button{background:linear-gradient(120deg,#2dad8e,#3b9dbc);box-shadow:0 4px 0 #19566b}.panel>button:first-child{background:#47406f;box-shadow:none;border:1px solid #8c7fb5;margin-bottom:12px}kbd{padding:2px 7px;border-radius:6px;background:#e5c2ff;color:#39245e;font-weight:900} @media(max-width:730px){header{position:static}.office{height:285px}.window{width:115px;height:87px}.sun{left:76px;top:35px;width:30px;height:30px}.picture{right:10%;padding:6px 8px;font-size:14px}.desk{width:145px;left:52%}.monitor{width:70px;height:69px;left:60%;top:35%;font-size:25px}.plant{right:0;font-size:48px}.coffee{left:78%}.introCard{padding:23px}.introGrid{gap:10px}}@media(prefers-reduced-motion:reduce){button,.avatar{transition:none}}
+
+/* Character selection & learning-centered progress */
+.character-pick{padding:17px 19px;border-radius:18px;background:linear-gradient(115deg,#4e317d,#235c81);border:1px solid #8b83ff;margin:16px 0 20px}
+.character-pick h3{margin:0 0 4px;font-size:19px}.character-pick p{margin:0 0 12px;color:#eef1ff}
+.avatar-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.avatar-choice{background:#233c65;border:3px solid transparent;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:3px;color:white;padding:8px 4px}
+.avatar-choice span{font-size:32px}.avatar-choice.active,.avatar-choice:focus-visible{border-color:#ffdb59;background:#5d4391;box-shadow:0 0 0 2px #ffdb5960}
+.interaction-target{position:absolute;left:66%;top:75%;transform:translate(-50%,-50%);pointer-events:none;display:flex;align-items:center;flex-direction:column;z-index:2}
+.target-arrow{position:absolute;bottom:48px;font-size:36px;line-height:1;color:#ffe76e;text-align:center;animation:point 1s ease-in-out infinite;text-shadow:0 2px 8px #312849}
+.target-arrow span{display:block;font-size:11px;letter-spacing:.05em;font-weight:900;background:#241f4de6;padding:4px 8px;border-radius:10px;color:#fff}
+.target-ring{width:48px;height:39px;border:4px solid #ffe45f;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:21px;background:#efc73d60;color:white;box-shadow:0 0 0 6px #ffe45f30,0 0 22px #ffdd5d}
+.interaction-target.ready .target-ring{background:#15a87d;box-shadow:0 0 0 8px #5cf5b460,0 0 26px #5cf5b4}
+.interaction-target.ready .target-arrow{color:#7affcd}
+@keyframes point{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.skill-progress{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.skill-track{background:#222e53;border:1px solid #6977b7;padding:9px 11px;border-radius:12px;font-size:12px}
+.skill-track span{display:block;font-weight:800}.skill-track strong{display:block;color:#ffe17b;margin:3px 0 7px}
+.progress-rail{height:8px;background:#11192e;border-radius:10px;overflow:hidden}.progress-rail div{height:100%;background:linear-gradient(90deg,#64f6ba,#ffe074);border-radius:10px}
+@media(max-width:620px){.avatar-options{grid-template-columns:repeat(2,1fr)}.skill-progress{grid-template-columns:1fr}.interaction-target{left:66%;top:75%}}
+/* Version 5: deeper block-choice puzzles */
+.block-mix-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.block-mix-bar span{font-size:12px;color:#ffd77f;font-weight:800}
+.block-mix-bar button{padding:8px 11px;font-size:12px;background:linear-gradient(115deg,#067e8f,#3384ca);box-shadow:0 3px 0 #164467}
+.line-actions{display:flex;gap:5px;flex-shrink:0}
+.line-actions button{min-width:30px;padding:5px 8px}
+.line-actions button.move-code{background:#2b7991;box-shadow:none}
+.line-actions button.move-code:disabled{opacity:.25}
+@media(max-width:460px){.line{flex-wrap:wrap}.line-actions{margin-left:auto}.block-mix-bar button{width:100%}}
+
+/* Version 6: The studio store and personalized debugging hints */
+.money-intro{font-weight:650;color:#ffecba!important}
+.shop-launch{background:linear-gradient(120deg,#ffb74d,#f57a98);color:#3d2055;border:1px solid #ffe8ad;box-shadow:0 3px 0 #9d426f}
+.shop-status{font-size:12px;color:#dcd6f6}
+.shop-heading{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:8px 0 18px}
+.shop-heading h2{margin:7px 0 5px}
+.shop-wallet{background:#423a7c;border:1px solid #ffdd8c;border-radius:16px;padding:13px 18px;white-space:nowrap;font-weight:800;font-size:18px;color:#ffecb0}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.shop-item{background:linear-gradient(140deg,#4d3c7f,#324c7d);border:1px solid #9885db;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:9px;box-shadow:0 5px 0 #161739}
+.shop-item.owned{background:linear-gradient(140deg,#285b6a,#284e65);border-color:#6bdbb8}
+.shop-item-head{display:flex;gap:12px;align-items:center}
+.shop-icon{height:52px;width:56px;border-radius:16px;background:#ffffff18;display:grid;place-items:center;font-size:31px;flex-shrink:0}
+.shop-item h3{font-size:18px;margin:0}
+.shop-price{font-size:14px;font-weight:850;color:#ffe49b;margin-top:4px}
+.shop-item p{line-height:1.5;margin:0;color:#eee9ff;flex:1;font-size:14px}
+.shop-item button{align-self:flex-start;margin-top:4px}
+.shop-item button:disabled{opacity:.75}
+.shop-note{padding:12px 15px;background:#242344;border:1px solid #7f73b2;border-radius:12px;color:#dfddf7;line-height:1.6}
+.shop-feedback,.hint-result{border-radius:12px;padding:12px 14px;line-height:1.6;white-space:pre-wrap;background:#283a64;border:1px solid #8f81cb;margin-top:12px}
+.shop-feedback.error,.hint-result.error{border-color:#ffb57a;border-left:5px solid #ffb57a}
+.shop-feedback.success,.hint-result.success{border-color:#8bf1c6;border-left:5px solid #8bf1c6}
+.office-upgrade{position:absolute;display:none;z-index:3;pointer-events:none;filter:drop-shadow(0px 5px 3px #241c4c8a)}
+.office-upgrade.visible{display:block}
+.upgrade-lamp{font-size:39px;left:52%;top:40%;transform:rotate(-13deg);text-shadow:0 0 24px #ffe895}
+.upgrade-chair{font-size:60px;left:49%;top:61%;z-index:1}
+.upgrade-screen{font-size:55px;left:49%;top:32%;filter:drop-shadow(0 0 11px #42ffff)}
+.upgrade-neon{right:4%;top:8%;color:#fd8dff;border:2px solid #fa84ff;border-radius:9px;background:#2d1b5a;padding:6px 11px;font:900 18px ui-monospace,monospace;letter-spacing:.07em;text-shadow:0 0 8px #fa84ff,0 0 20px #ef75fc;box-shadow:0 0 16px #ff70ec80}
+.hint-panel{margin:17px 0;background:linear-gradient(120deg,#3b356f,#2b5372);border:1px solid #b2a4eb;border-radius:16px;padding:17px}
+.hint-panel h3{font-size:20px;margin:0 0 4px}
+.hint-panel p{color:#deddf5;font-size:13px;line-height:1.6;margin:3px 0 10px}
+.hint-buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint-buttons button{background:linear-gradient(120deg,#ffbe68,#ef8dac);color:#3b2154;border:1px solid #ffe0a6;box-shadow:0 3px 0 #a25179}
+.hint-buttons button.owned-hint{background:linear-gradient(120deg,#53c4aa,#81e6be);border-color:#cbffe5;box-shadow:0 3px 0 #156c68}
+.hint-wallet{font-weight:800;font-size:13px;color:#ffe3a0}
+#officeShopBtn{margin-left:auto}
+@media(max-width:690px){.shop-grid{grid-template-columns:1fr}.shop-item h3{font-size:17px}.upgrade-screen{font-size:37px;top:37%}.upgrade-chair{font-size:43px}.upgrade-neon{font-size:12px;padding:4px}.upgrade-lamp{font-size:27px}}
+
+/* PCS objective-aligned learning trail */
+.career-section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:25px 0 9px}
+.career-section h3{margin:0;font-size:22px;color:#ffdf96}.career-section p{margin:3px 0;color:#ded8ff;font-size:13px}
+.pcs-objectives{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.pcs-pill{display:inline-block;font-size:12px;padding:5px 9px;border:1px solid #88e2ca;background:#235b67;border-radius:99px;color:#e8fff5;font-weight:750}
+.pcs-pill.booster{border-color:#eed18f;background:#5d4472;color:#fff0cd}
+.pcs-section{border:1px solid #7c6bb7;border-radius:19px;background:#282653;padding:17px;margin-top:28px}
+.pcs-section summary{cursor:pointer;font-weight:850;color:#ffe4aa;font-size:19px;line-height:1.5}
+.pcs-section summary::marker{color:#f8c871}
+.pcs-section .pcs-intro{font-size:14px;color:#d4d9f6;line-height:1.6}
+.pcs-dashboard{background:#211f46;border:1px solid #74679e;border-radius:18px;padding:17px;margin-top:22px}
+.pcs-dashboard h3{margin:0 0 8px;color:#fff0c3;font-size:20px}
+.pcs-dashboard p{font-size:13px;color:#c8c9e8;margin:5px 0 13px;line-height:1.6}
+.pcs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.pcs-domain{padding:11px;background:#332d67;border:1px solid #7466a5;border-radius:13px;display:flex;flex-direction:column;gap:3px}
+.pcs-domain.done{background:#245761;border-color:#78d3b2}
+.pcs-domain strong{font-size:13px;color:#f7f0ff}.pcs-domain small{color:#c6c2e3;font-size:12px}
+.pcs-domain .pcs-status{font-weight:800;font-size:12px;color:#ffd891}
+.pcs-domain.done .pcs-status{color:#a6f5d1}
+.pcs-note{margin:13px 0 0;font-size:12px;color:#cbc7eb}
+.career-job{position:relative}
+.career-job .pcs-objectives{margin:8px 0 2px}
+.career-job .pcs-pill{font-size:11px}
+#pcsContractFocus{margin:0 0 13px;font-size:13px;color:#bffae1;font-weight:700}
+@media(max-width:690px){.pcs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:450px){.pcs-grid{grid-template-columns:1fr}}
+
+/* Version 8: accessible mission briefs, console testing and progress controls */
+.contract-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.autosave-pill{color:#adf3db;font-weight:750;font-size:13px}
+.client-brief{background:linear-gradient(130deg,#473578,#285877);border:2px solid #b99bea;border-radius:21px;padding:clamp(17px,3vw,27px);margin:13px 0 22px;box-shadow:0 7px 0 #19143d}
+.client-brief h2{font-size:clamp(25px,3vw,34px);margin:7px 0 11px}.brief-context{font-size:clamp(16px,1.8vw,19px);line-height:1.65;color:#fff3ed;margin:12px 0 17px}
+.requirements{background:#171b3c;border:2px solid #f3ce84;border-radius:15px;padding:clamp(16px,2.5vw,24px)}.requirement-heading{font-size:17px;font-weight:900;color:#ffda89;letter-spacing:.025em}.requirements p{font-size:clamp(18px,2.1vw,22px)!important;color:#fff!important;line-height:1.7;margin:13px 0 17px;font-weight:650}.expected-line{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #746a89;padding-top:14px}.expected-line span{font-size:13px;font-weight:800;color:#9be9c5}.expected-line strong{font-family:ui-monospace,monospace;font-size:14px;color:#fff0c8;overflow-wrap:anywhere}
+.payment-band{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:17px}.payment-band strong{display:block;color:#ffedab;font-size:20px}.payment-band small{display:block;color:#dfd7fb;margin-top:4px}.fail-pill{padding:9px 14px;border:1px solid #d9a8b5;background:#6b3567;border-radius:99px;font-size:13px;font-weight:850}
+.completed-section{border:1px solid #6bdbb8;background:#263d5f;border-radius:19px;padding:17px;margin-top:25px}.completed-section summary{cursor:pointer;font-weight:850;font-size:20px;color:#bffddd}.completed-section .job{background:#244c59}.completed-section p{font-size:14px}
+.mix-controls{display:flex;gap:7px;flex-wrap:wrap}.block-mix-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.mix-controls button{font-size:12px;padding:9px 10px;box-shadow:none}.mix-controls button:disabled{opacity:.35}.run-panel{margin-top:19px}.run-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.run-heading span{color:#c6c3eb;font-size:12px}.run-panel .code{line-height:1.65;font-size:14px;min-height:70px}
+.terminal-panel{margin:18px 0 11px;background:#101628;border:1px solid #58b9d1;border-radius:16px;overflow:hidden}.terminal-title{background:#233750;padding:13px 17px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:850;color:#c4fded}.terminal-title small{font-weight:650;color:#a2bcd4}.terminal-output{padding:19px;white-space:pre-wrap;word-break:break-word;font:14px/1.65 ui-monospace,SFMono-Regular,monospace;color:#f0f6fe;margin:0;min-height:91px}.error-report{border-top:1px solid #e3a07f;padding:15px 19px;color:#ffefe1;background:#3c263e;line-height:1.7}.error-report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}.error-report-grid strong{color:#ffd49b}.hint-panel{margin-top:25px}.hint-panel summary{font-size:19px;font-weight:850;cursor:pointer;color:#fff3cb}.hint-panel p{font-size:14px}.bottom-nav{margin:25px 0 3px;padding:17px;border:1px solid #85ccb4;border-radius:15px;background:#254d60;display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap}.bottom-nav p{margin:0;color:#e7f8fa;line-height:1.5}.bottom-nav button{white-space:normal}
+.resume-btn{background:#317d80}.save-actions{display:flex;gap:11px;flex-wrap:wrap;align-items:center}.save-actions button,.import-label{padding:13px 16px;font-size:14px}.import-label{background:#2c7179;border:1px solid #93e5d1;color:#fff;border-radius:12px;font-weight:850;cursor:pointer}.import-label:hover{filter:brightness(1.15)}.visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}.save-status{padding:10px 0;color:#b6f8db;min-height:34px;line-height:1.55}.progress-dialog{max-width:650px}
+.upgrade-plant{left:5%;top:47%;font-size:44px}.upgrade-art{left:33%;top:8%;font-size:32px;transform:rotate(-8deg)}.upgrade-cat{left:33%;top:72%;font-size:42px}.upgrade-duck{left:22%;top:77%;font-size:34px;transform:rotate(-10deg)}.upgrade-shelf{right:1%;top:14%;font-size:36px}.upgrade-headphones{left:83%;top:46%;font-size:30px}.upgrade-console{left:10%;top:72%;font-size:34px}.upgrade-coffee{right:9%;bottom:11%;font-size:35px}.upgrade-leds{left:37%;top:2%;font-size:43px;filter:drop-shadow(0 0 9px #c6f6ff)}
+@media(max-width:760px){.error-report-grid{grid-template-columns:1fr}.completed-section{padding:13px}.client-brief{padding:15px}.mix-controls{width:100%}.mix-controls button{flex:1}}
+/* V8.3: short, scannable intro for middle-school players */
+.introCard{max-width:780px;padding:clamp(19px,3.4vw,31px)}
+.intro h2{font-size:clamp(29px,4.2vw,43px);margin:8px 0 9px}
+.introCard>p{font-size:16px;line-height:1.5;margin:0}
+.introGrid{margin:16px 0;gap:10px}
+.introGrid article{padding:13px 14px}
+.introGrid article>span{font-size:24px}
+.introGrid strong{margin:5px 0;font-size:15px}
+.introGrid small{font-size:13px;line-height:1.4}
+.character-pick{padding:13px 15px;margin:12px 0 15px}
+.character-pick h3{margin-bottom:9px}
+.introActions{justify-content:center}
+#startGame{min-width:220px}
+@media(max-width:600px){.introGrid{grid-template-columns:1fr;gap:8px}.introGrid article{display:grid;grid-template-columns:30px 1fr;column-gap:10px;padding:9px 12px}.introGrid article>span{grid-row:span 2}.introGrid strong{margin:0 0 2px}.introCard{padding:18px}.avatar-choice span{font-size:25px}.avatar-choice{padding:5px 3px}.character-pick{margin:10px 0}.intro h2{font-size:30px}}
+
+/* V8.4: optional surprise Python incident-response missions. Alert lamps pulse slowly, never strobe. */
+.emergency-overlay{position:fixed;inset:0;z-index:40;background:#100c25df;display:grid;place-items:center;padding:15px;overflow:auto;backdrop-filter:blur(7px)}
+.emergency-dialog{width:min(910px,100%);max-height:calc(100vh - 30px);overflow:auto;background:linear-gradient(155deg,#38244c,#232047 56%,#172f42);border:2px solid #f67589;border-radius:22px;padding:clamp(15px,3vw,28px);box-shadow:0 0 0 5px #ed53602b,0 22px 80px #09051ccc;color:#fff3f6}
+.emergency-top{display:flex;gap:13px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.emergency-hero{display:flex;gap:15px;align-items:center;min-width:0}
+.emergency-lights{display:flex;gap:7px;align-items:center;justify-content:center;flex:none;background:#450e29;border:1px solid #f390a3;border-radius:18px;padding:9px 12px}
+.emergency-light{width:24px;height:24px;border-radius:50%;background:#fd3548;box-shadow:0 0 7px 2px #ff718c,0 0 22px #fa435b;animation:emBeacon 1.9s ease-in-out infinite alternate}
+.emergency-light:nth-child(2){animation-delay:-.9s}
+@keyframes emBeacon{from{opacity:.58;box-shadow:0 0 4px #ff718c}to{opacity:1;box-shadow:0 0 10px 3px #ff718c,0 0 25px #ff355c}}
+.emergency-overlay.no-flash .emergency-light{animation:none;opacity:.86;box-shadow:0 0 6px #ff718c}
+.emergency-dialog h2{font-size:clamp(23px,3vw,32px);margin:2px 0 5px;line-height:1.2}
+.emergency-dialog .eyebrow{color:#ffb3c0}
+.emergency-top-actions{display:flex;gap:7px;flex-wrap:wrap}
+.emergency-top-actions button{font-size:12px;background:#514363;box-shadow:none;border-color:#f1a9b2;padding:8px 11px}
+.emergency-tag{display:inline-block;background:#89334b;border:1px solid #f38ca5;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;margin:13px 0 0}
+.emergency-brief{font-size:17px;line-height:1.5;margin:12px 0;background:#4a315e;border-left:5px solid #ff7c80;border-radius:9px;padding:13px 15px}
+.emergency-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.emergency-col{min-width:0;background:#201b3ded;border:1px solid #6a5b8a;border-radius:14px;padding:14px}
+.emergency-col h3{margin:0 0 10px;font-size:17px}
+.emergency-source,.emergency-preview,.emergency-terminal{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:#100f29;border:1px solid #544c80;color:#dceafd;border-radius:10px;padding:12px;overflow:auto;tab-size:4}
+.emergency-source{border-left:3px solid #ed778c}
+.emergency-preview{border-left:3px solid #78e8be;min-height:95px}
+.emergency-options{display:grid;gap:6px;margin-top:10px}
+.emergency-option{width:100%;text-align:left;font:13px ui-monospace,monospace;background:#3e5580;box-shadow:none;border-color:#8999ce;padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.emergency-option:disabled{opacity:.4}
+.emergency-selected{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.emergency-selected button{font-family:ui-monospace,monospace;background:#33655d;box-shadow:none;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.emergency-empty{font-size:13px;color:#c4bcde}
+.emergency-console{margin-top:14px}
+.emergency-terminal{min-height:70px;border-color:#756280}
+.emergency-feedback{margin-top:10px;padding:12px;border-radius:10px;background:#412e50;border-left:4px solid #ffae66;line-height:1.5;white-space:pre-wrap}
+.emergency-feedback.ok{border-color:#82eab8;background:#254d50}
+.emergency-footer{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px}
+.emergency-footer p{margin:0;color:#ead2ea;font-size:13px;max-width:420px}
+.emergency-footer button{font-size:14px}
+.emergency-inbox{position:sticky;top:77px;z-index:7;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 15px;background:#752639;border-bottom:2px solid #ffc1b9;box-shadow:0 6px 18px #190b2c90}
+.emergency-inbox strong{font-size:14px}
+.emergency-inbox button{background:#ffce78;color:#34132e;box-shadow:none;padding:7px 13px;border-color:#fff3c9}
+.emergency-count{color:#ffe2e7;font-size:12px}
+@media(max-width:690px){.emergency-grid{grid-template-columns:1fr}.emergency-dialog{padding:14px}.emergency-brief{font-size:15px}.emergency-inbox{top:69px}}
+@media(prefers-reduced-motion:reduce){.emergency-light{animation:none!important;opacity:1!important;box-shadow:0 0 7px #fa435b!important}}
+
+/* V8.5: playable office stations and interactive purchases */
+.office{isolation:isolate}
+.office-station{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;z-index:5;border:2px solid #ffdf87;border-radius:13px;background:linear-gradient(140deg,#3b3278,#286d85);box-shadow:0 5px 0 #271f55,0 0 16px #ffdb8b55;padding:6px;color:#fff8d9;min-width:68px;min-height:59px;font-size:24px;line-height:1}
+.office-station span{font:800 10px/1.1 system-ui,sans-serif;color:#fff2b8;letter-spacing:.03em}
+.office-station:hover,.office-station:focus-visible{transform:translateY(-2px);box-shadow:0 7px 0 #271f55,0 0 18px #ffe3a9}
+.station-board{left:80%;top:9%}.station-journal{left:4%;top:72%}
+.office .office-useable{pointer-events:auto;cursor:pointer;transition:transform .15s,filter .15s}
+.office .office-useable:hover,.office .office-useable:focus-visible{transform:translateY(-4px) scale(1.12);filter:drop-shadow(0 0 7px #fff7a5);outline:2px solid #ffeaa4;outline-offset:2px;border-radius:12px}
+.office .plant.office-useable{cursor:pointer;pointer-events:auto}
+.office .plant.office-useable:hover{filter:drop-shadow(0 0 12px #c8ffce)}
+.monitor.office-useable{cursor:pointer}.monitor.office-useable:hover{box-shadow:0 0 0 5px #b1a4dd,0 0 17px #bafdf4}
+.office-use-note{width:100%;font-size:13px;color:#ede4ff;margin-top:4px}.office-use-note strong{color:#ffe49b}
+.office-panel-meta{background:#43336f;border:1px solid #b79ae5;border-radius:13px;padding:9px 12px;font-size:13px;color:#f9ebff;max-width:230px}
+.office-dialog-overlay{position:fixed;inset:0;z-index:31;display:grid;place-items:center;padding:14px;background:#0f1029d9;backdrop-filter:blur(5px)}
+.office-dialog{width:min(700px,100%);max-height:calc(100vh - 28px);overflow:auto;background:linear-gradient(150deg,#372b6b,#243e62);border:2px solid #aaddec;border-radius:22px;padding:clamp(17px,3vw,28px);box-shadow:0 25px 65px #0c0a268c}
+.office-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.office-dialog h2{font-size:clamp(22px,3vw,30px);margin:0}.office-dialog .muted{color:#dedaf9}
+.office-quiz-question{font-size:19px;font-weight:750;line-height:1.55;margin:12px 0}
+.office-code{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 ui-monospace,Consolas,monospace;background:#101d37;border:1px solid #7190c2;padding:12px 15px;border-radius:12px;color:#f6f2ed}
+.office-answers{display:grid;gap:9px;margin:15px 0}.office-answers button{font:600 14px/1.5 ui-monospace,Consolas,monospace;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#425b88;box-shadow:none;padding:12px;border-color:#91b8ea}
+.office-answers button:disabled{opacity:.7}.office-answers button.right{background:#237a60;border-color:#91f8bc;color:#f0fff9;opacity:1}
+.office-response{border-left:4px solid #ffcb76;background:#433a61;padding:12px 14px;border-radius:10px;line-height:1.5;margin-top:12px}
+.office-response.positive{border-color:#78e4af;background:#245b65}
+.office-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.office-actions button{box-shadow:none}.office-progress-card{padding:13px 15px;background:#253a66;border:1px solid #859cd6;border-radius:12px;margin:10px 0}
+.office-progress-card strong{color:#ffdf98}.office-progress-card p{margin:5px 0;color:#e9e5ff;line-height:1.4}
+.office .focus-mode{filter:none}.office.focus-mode{box-shadow:inset 0 0 0 999px #061b2044,0 9px 0 #151131}
+@media(max-width:690px){.station-board{left:77%;top:7%}.station-journal{left:2%;top:72%}.office-station{min-width:53px;min-height:52px;padding:5px;font-size:20px}.office-station span{font-size:9px}.office-panel-meta{width:100%;max-width:none}.office-dialog{padding:15px}.office-code{font-size:13px}}
+
+/* V8.6: friendly surprise visitors and client calls. Requests are optional and non-interrupting. */
+.station-phone{left:37%;top:12%;background:linear-gradient(140deg,#185a8a,#5840a7);border-color:#a9fbda}
+.station-phone.ringing{box-shadow:0 5px 0 #271f55,0 0 20px #63ffd2;border-color:#ffdd84}
+.station-visitor{left:43%;top:66%;min-width:84px;min-height:70px;background:linear-gradient(145deg,#864e78,#4f6c9a);border-color:#ffe7ae;z-index:6}
+.station-visitor .visitor-face{font-size:29px;line-height:1}
+.station-visitor .visitor-name{font-size:10px}
+.client-status{display:block;width:100%;padding:11px 15px;background:#23395d;border:1px solid #89d8cc;border-radius:12px;color:#e3ffef;font-size:13px;font-weight:700;line-height:1.4}
+.client-status.active{background:#554066;border-color:#fbd29d;color:#fff3cc}
+.client-dialogue{display:flex;align-items:flex-start;gap:12px;background:#253b66;border:1px solid #91a4dd;border-radius:15px;padding:14px;margin:12px 0}
+.client-face{font-size:38px;line-height:1.1}.client-name{font-weight:900;color:#ffe39e}.client-speech{font-size:16px;line-height:1.5;color:#f8f2ff;margin:5px 0}
+.client-brief{font-size:17px;font-weight:750;line-height:1.55;margin:10px 0 12px;color:#fff2cc}
+.client-coding{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin-top:13px}
+.client-coding>div{min-width:0}.client-coding h3{font-size:16px;color:#fff2c5;margin:4px 0 9px}
+.client-options{display:grid;gap:7px}.client-options button{font:600 13px/1.45 ui-monospace,Consolas,monospace;text-align:left;background:#465c95;box-shadow:none;border-color:#a1b9ea;white-space:pre-wrap;overflow-wrap:anywhere;padding:11px}
+.client-options button:disabled{opacity:.36}.client-options button:focus-visible{outline:3px solid #ffe39e}
+.client-code{font:13px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#111b35;color:#e8fffa;border:1px solid #6aa8b8;border-radius:12px;padding:13px;min-height:110px}
+.client-console{font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#101627;color:#e5f5ff;border:1px solid #6f86b2;padding:12px;border-radius:12px}
+.client-pay{color:#adffda;font-size:13px;font-weight:800}.client-replay{color:#f9d898;font-size:13px}
+@media(max-width:690px){.station-phone{left:34%;top:9%}.station-visitor{left:41%;top:64%;min-width:64px;min-height:60px}.station-visitor .visitor-face{font-size:22px}.client-coding{grid-template-columns:1fr}.client-dialogue{padding:10px}.client-face{font-size:29px}.client-speech{font-size:15px}}
+</style></head><body><section id="intro" class="intro" aria-label="Welcome to Python Freelancer"><div class="introCard"><span class="eyebrow">🎮 Python Freelancer</span><h2>Your coding career starts now!</h2><p>Pick a character, take coding jobs, and earn money to upgrade your office.</p><div class="introGrid"><article><span>💻</span><strong>1. Find a job</strong><small>Move with WASD or arrow keys. Press <kbd>E</kbd> at the computer.</small></article><article><span>🧩</span><strong>2. Solve with blocks</strong><small>Practice variables, <code>def</code>, and <code>class</code>. Try bonus PCS jobs too!</small></article><article><span>💵</span><strong>3. Get paid</strong><small>Finish jobs, solve surprise emergencies, and upgrade your office.</small></article></div><div class="character-pick"><h3>Choose your developer</h3><div class="avatar-options" id="avatarOptions" aria-label="Choose your character">
+<button class="avatar-choice active" data-avatar="🧑🏽‍💻" type="button" aria-pressed="true"><span>🧑🏽‍💻</span>Alex</button>
+<button class="avatar-choice" data-avatar="👩🏻‍💻" type="button" aria-pressed="false"><span>👩🏻‍💻</span>Jordan</button>
+<button class="avatar-choice" data-avatar="👨🏿‍💻" type="button" aria-pressed="false"><span>👨🏿‍💻</span>Sam</button>
+<button class="avatar-choice" data-avatar="👩🏽‍💻" type="button" aria-pressed="false"><span>👩🏽‍💻</span>Taylor</button>
+</div></div><div class="introActions"><button id="startGame" class="primary">🚀 Start playing</button></div></div></section><header><h1><span class="logo-mark">🐍</span> Python <span class="brand-pop">Freelancer</span></h1><div class="head-actions"><button id="guideBtn" class="guide-trigger" type="button">ⓘ Python Guide</button><button id="shopBtn" class="shop-launch" type="button">🛍️ Office Store</button><button id="progressBtn" class="guide-trigger" type="button">💾 Save / Load</button><div class="hud"><span>💵 <strong id="cash">$0</strong></span><span title="Complete two main career contracts per core Python topic">🧠 Core tracks <strong id="mastered">0/3</strong></span><span>🏆 Jobs <strong id="done">0</strong></span><span title="Surprise debugging missions successfully repaired">🚨 Fixes <strong id="emergencyDone">0</strong></span></div></div></header><div id="emergencyInbox" class="emergency-inbox hide" role="status"><strong>🚨 An emergency code fix is waiting!</strong><span id="emergencyInboxLabel" class="emergency-count"></span><button id="emergencyInboxBtn" type="button">Fix it now</button></div><main class="shell"><section id="officePanel" class="panel"><div class="office-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Home office, big dreams 🌟</h2><p class="muted">Use WASD or arrow keys to explore. Walk near an object and press <kbd>E</kbd>, or click it. Follow the yellow computer marker to find jobs.</p></div><span class="office-status">☕ First day on the job</span></div><div class="office"><div class="sun" aria-hidden="true"></div><div class="window"></div><div class="picture" aria-hidden="true">&lt; / &gt;</div><div class="office-rug" aria-hidden="true"></div><div class="desk"></div><div class="monitor office-useable" id="officeComputer" role="button" tabindex="0" title="Click to browse contracts" aria-label="Open freelance computer">💻</div><div class="coffee" aria-hidden="true">☕</div><div class="plant office-useable" id="officePlant" role="button" tabindex="0" aria-label="Water the office plant" title="Water plant">🪴</div><button id="officeBoard" type="button" class="office-station station-board" title="Practice at the coding whiteboard" aria-label="Coding whiteboard">🧠<span>Code Sprint</span></button><button id="officeJournal" type="button" class="office-station station-journal" title="Open your freelance journal" aria-label="Freelance career journal">📓<span>My Journal</span></button><button id="officePhone" type="button" class="office-station station-phone" aria-label="Answer or make a client call" title="Client phone: answer calls or request a coding gig">📞<span>Client Line</span></button><button id="officeVisitor" type="button" class="office-station station-visitor hide" aria-label="Talk to visiting client" title="Talk to the visiting client"><span id="officeVisitorFace" class="visitor-face">🧑‍💼</span><span id="officeVisitorName" class="visitor-name">Visitor</span></button><div id="upgradeLamp" class="office-upgrade upgrade-lamp" aria-label="Purchased desk lamp" title="Desk lamp">💡</div><div id="upgradeChair" class="office-upgrade upgrade-chair" aria-label="Purchased chair" title="Comfort chair">🪑</div><div id="upgradeScreen" class="office-upgrade upgrade-screen" aria-label="Purchased second monitor" title="Second monitor">🖥️</div><div id="upgradeNeon" class="office-upgrade upgrade-neon" aria-label="Purchased neon sign" title="Neon sign">PY.CODE ✦</div><div id="upgradePlant" class="office-upgrade upgrade-plant" title="Deluxe plant">🌺</div><div id="upgradeArt" class="office-upgrade upgrade-art" title="Wall art">🎨</div><div id="upgradeCat" class="office-upgrade upgrade-cat office-useable" title="Pet your coding cat">🐈</div><div id="upgradeDuck" class="office-upgrade upgrade-duck office-useable" title="Talk through bugs with your programming duck">🦆</div><div id="upgradeShelf" class="office-upgrade upgrade-shelf office-useable" title="Browse your Python books">📚</div><div id="upgradeHeadphones" class="office-upgrade upgrade-headphones office-useable" title="Toggle focus mode">🎧</div><div id="upgradeConsole" class="office-upgrade upgrade-console office-useable" title="Play a quick Python arcade challenge">🎮</div><div id="upgradeCoffee" class="office-upgrade upgrade-coffee office-useable" title="Take a coffee break">☕</div><div id="upgradeLeds" class="office-upgrade upgrade-leds" title="LED lights">🌈</div><div class="interaction-target" id="interactionTarget" aria-label="Stand here to use computer"><div class="target-arrow" id="targetArrow">⬇<span>COMPUTER</span></div><div class="target-ring">E</div></div>
+<div class="avatar" id="avatar">🧑🏽‍💻</div><div id="proximity" class="tip">Walk toward the desk to accept contracts</div></div><div class="controls"><button id="computerBtn" class="primary">💻 Check new contracts</button><button id="resumeBtn" class="resume-btn hide" type="button">↪ Continue unfinished contract</button><span class="career-label">⚡ Career: Junior Python Freelancer</span><div id="officePracticeStatus" class="office-panel-meta" aria-live="polite">🧩 Whiteboard practice 0/9</div><div id="clientStatus" class="client-status" role="status" aria-live="polite">📞 The client line is available. Visitors may stop by with surprise coding requests.</div><button id="inviteVisitor" type="button">👋 Invite a walk-in client</button>
+<button id="officeShopBtn" class="shop-launch" type="button">🛍️ Upgrade your office</button><div class="skill-progress" id="skillProgress" aria-label="Python learning progress"></div></div></section><section id="market" class="panel hide"><button id="backOffice">← Return to office</button><div class="board-heading"><div><span class="eyebrow">FREELANCE MARKETPLACE</span><h2>Pick your next gig ✨</h2><p>Choose a client project. Build the program, check your solution, and earn cash to spend at your office store or on coding hints.</p></div><span class="market-icon" aria-hidden="true">📬</span></div><div class="career-section"><div><h3>⭐ Your Main Career Contracts</h3><p>Focus on variables, functions with def, and classes — your three core skills.</p></div><span class="tag">3 learning tracks · 6 main jobs</span></div><div id="jobs"></div>
+<details id="pcsBoosters" class="pcs-section"><summary>🎯 PCS Skill Boosters — Extra Client Contracts</summary><p class="pcs-intro">Want an extra challenge? Explore syntax, operators, conditions, loops, data structures, modules, inheritance, errors, and files. These jobs support the broader PCS objectives without replacing your three main coding tracks.</p><div id="boosterJobs"></div></details><details id="completedContracts" class="completed-section"><summary>✅ Completed Contracts <span id="completedCount">(0)</span></summary><p class="muted">Review your finished projects or use Practice again. Previously earned rewards cannot be collected twice.</p><div id="completedJobs"></div></details>
+<div class="pcs-dashboard"><h3>🎓 PCS Skill Map <span id="pcsProgress" class="pcs-pill">0/10 domains practiced</span></h3><p>Each completed job marks the PCS objective area you practiced. Keep building your main career, then try the optional skill boosters to prepare for more exam topics.</p><div id="pcsDomains" class="pcs-grid"></div><div class="pcs-note">This map shows practice exposure, not certification readiness or full mastery of a domain.</div></div>
+</section><section id="shop" class="panel hide"><button id="backFromShop" type="button">← Back to game</button><div class="shop-heading"><div><span class="eyebrow">THE STUDIO STORE</span><h2>Make this office yours! 🛍️</h2><p class="muted">Spend earnings from your coding contracts. Every upgrade appears in your office!</p></div><div class="shop-wallet">💵 <span id="shopCash">$0</span></div></div><div id="shopItems" class="shop-grid"></div><div id="shopFeedback" class="shop-feedback hide" aria-live="polite"></div><p class="shop-note">✨ Decorative upgrades are optional. Your Python progress is earned by completing code challenges, not by spending money. Need coding help instead? Open a contract and visit its Hint Desk.</p></section><section id="contract" class="panel hide">
+  <div class="contract-top"><button id="backMarket" type="button">← Marketplace</button><span class="autosave-pill">● Progress automatically saved</span></div>
+  <div class="client-brief"><span class="eyebrow">📬 NEW CLIENT PROJECT</span><h2 id="jobTitle"></h2><div id="pcsContractFocus" aria-label="PCS objectives for this contract"></div><p id="jobDesc" class="brief-context"></p>
+    <div class="requirements"><div class="requirement-heading">📋 YOUR TASK — CLIENT REQUIREMENTS</div><p id="jobGoal"></p><div class="expected-line"><span>✅ Expected test result</span><strong id="jobExpected"></strong></div></div>
+    <div class="payment-band"><div><strong id="jobPay">Reward: $0</strong><small id="penaltyInfo">Full reward until repeated incorrect submissions</small></div><span id="jobFails" class="fail-pill">0 failed tests</span></div>
+  </div>
+  <div class="keyword-panel"><div class="keyword-head"><span>🧠 Python keyword guide</span><small>Tap any ⓘ for an explanation</small></div><div id="keywordChips" class="keyword-chips"></div></div>
+  <div class="editor"><div><h3>🧩 Available code blocks</h3><p class="muted tiny">Find the right code. Blocks are mixed with realistic mistakes.</p><div class="block-mix-bar"><span id="mixStatus" aria-live="polite">🔀 Block mix #1</span><div class="mix-controls"><button id="previousMix" type="button">← Previous mix</button><button id="nextMix" type="button">Next mix →</button><button id="reshuffle" type="button">↻ New block mix</button></div></div><div class="blocks" id="blocks"></div></div>
+   <div><h3>🧑‍💻 Your program</h3><p class="muted tiny">Select, reorder ↑ ↓, or remove × blocks. Your draft saves automatically.</p><div class="workspace" id="workspace"></div><button id="reset" type="button">Clear my code</button></div></div>
+  <div class="run-panel"><div class="run-heading"><h3>🐍 Python code preview</h3><span>Read-only preview</span></div><pre class="code" id="python"></pre><button id="run" class="primary" type="button">▶ Run & test code</button></div>
+  <div class="terminal-panel" id="terminalPanel"><div class="terminal-title"><span>▣ Console &amp; Debug Report</span><small>Simulated Python test runner</small></div><pre id="consoleOutput" class="terminal-output" aria-live="polite">Ready. Build a program and select Run &amp; test code.</pre><div id="errorReport" class="error-report hide" aria-live="polite"><div class="error-report-grid"><span>Error type: <strong id="errorType"></strong></span><span>Error name: <strong id="errorName"></strong></span><span>Line: <strong id="errorLine"></strong></span></div><div><b>Error value / message:</b> <span id="errorValue"></span></div><div><b>How to fix it:</b> <span id="errorFix"></span></div></div></div>
+  <div id="feedback" aria-live="polite"></div>
+  <details class="hint-panel" id="hintDesk"><summary>💡 Need help? Open the Hint Desk</summary><p>Use the free ⓘ guide anytime. Paid help uses your earned money and never solves the contract for you.</p><div class="hint-buttons"><button type="button" id="hintNudge">💡 Strategy hint · $15</button><button type="button" id="hintDebug">🔍 Debug coach · $35</button><span class="hint-wallet">Wallet: <span id="hintCash">$0</span></span></div><div id="hintResult" class="hint-result hide" aria-live="polite"></div></details>
+  <div class="bottom-nav"><p>Finished coding or want a different project? Your unfinished work will be saved.</p><button id="backMarketBottom" class="primary" type="button">← Back to the marketplace</button></div>
+</section></main><div id="officeOverlay" class="office-dialog-overlay hide" role="presentation"><section class="office-dialog" role="dialog" aria-modal="true" aria-labelledby="officeActivityTitle" tabindex="-1"><div class="office-dialog-header"><div><span class="eyebrow">✨ OFFICE INTERACTION</span><h2 id="officeActivityTitle">Explore the office</h2></div><button id="officeClose" type="button" aria-label="Close office interaction" class="close-help">✕</button></div><div id="officeActivityBody"></div></section></div><div id="progressOverlay" class="help-overlay hide" role="presentation"><section class="help-dialog progress-dialog" role="dialog" aria-modal="true" aria-labelledby="progressTitle"><div class="help-top"><div><span class="eyebrow">YOUR CODING CAREER</span><h2 id="progressTitle">Save &amp; continue</h2></div><button type="button" id="closeProgress" class="close-help" aria-label="Close save options">✕</button></div><p>Progress saves automatically in this browser, including your unfinished blocks, money, contracts, character, hints, and purchased upgrades. Download a backup if you want to continue on a different device.</p><div class="save-actions"><button id="saveNow" type="button">💾 Save now</button><button id="exportSave" class="primary" type="button">⬇ Download progress</button><label class="import-label" for="importSave">⬆ Import progress file</label><input id="importSave" type="file" accept=".json,application/json" class="visually-hidden"/></div><div id="saveStatus" class="save-status" aria-live="polite"></div><p class="muted tiny">Importing a file replaces progress currently saved in this browser. Save your current progress first if you want a backup.</p></section></div><div id="helpOverlay" class="help-overlay hide" role="presentation"><section class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle" tabindex="-1"><div class="help-top"><div><span class="eyebrow">PYTHON POCKET GUIDE</span><h2 id="helpTitle">Python Guide</h2></div><button id="helpClose" class="close-help" aria-label="Close Python guide" type="button">✕</button></div><p id="helpDefinition"></p><div class="example-head">💡 Example</div><pre id="helpExample" class="code"></pre><div class="help-bottom"><p id="helpTip"></p><button id="helpGotIt" type="button">Got it ✓</button></div></section></div><div id="emergencyOverlay" class="emergency-overlay hide" role="presentation"><section class="emergency-dialog" role="dialog" aria-modal="true" aria-labelledby="emergencyTitle" tabindex="-1"><div class="emergency-top"><div class="emergency-hero"><div class="emergency-lights" aria-hidden="true"><span class="emergency-light"></span><span class="emergency-light"></span></div><div><span class="eyebrow">🚨 CODE RED · SURPRISE CLIENT ALERT</span><h2 id="emergencyTitle">Emergency Debug Mission</h2></div></div><div class="emergency-top-actions"><button id="emergencyMotion" type="button" aria-pressed="false">Disable flashing</button><button id="emergencyLater" type="button">Later</button></div></div><div class="emergency-tag" id="emergencySkill">Variables · Rapid fix</div><p class="emergency-brief" id="emergencyBrief"></p><div class="emergency-grid"><div class="emergency-col"><h3>🔴 Broken Python code</h3><pre id="emergencyBroken" class="emergency-source"></pre><h3>🧩 Pick 2 replacement blocks</h3><p class="muted tiny">Fix the two broken lines in the right order. Unneeded blocks are mixed in.</p><div id="emergencyChoices" class="emergency-options"></div></div><div class="emergency-col"><h3>🛠 Your repaired program</h3><div id="emergencySelected" class="emergency-selected"><span class="emergency-empty">Select a replacement block</span></div><pre id="emergencyPreview" class="emergency-preview"></pre><div class="emergency-console"><h3>▣ Console &amp; Debug Report</h3><pre id="emergencyConsole" class="emergency-terminal" aria-live="polite">Run your repair to check it.</pre></div><div id="emergencyFeedback" class="emergency-feedback hide" aria-live="polite"></div></div></div><div class="emergency-footer"><p id="emergencyReward">Fix the outage for a bonus. No penalty for getting it wrong or choosing Later.</p><div class="emergency-top-actions"><button id="emergencyDismiss" type="button">Dismiss ticket</button><button id="emergencyTest" class="primary" type="button">▶ Test emergency fix</button></div></div></section></div><script>
+const jobs=[
+{
+ brand:'Netflix',title:'Viewer Profile Setup',skill:'Variables',pay:75,xp:40,
+ desc:'Netflix needs a viewer profile that saves a name and a watchlist count.',
+ goal:'Create viewer_name as "Alex" and watchlist_count as the number 5, then print BOTH variables (not the words in quotes).',
+ blocks:[
+ ['name','viewer_name = "Alex"'],
+ ['count','watchlist_count = 5'],
+ ['print','print(viewer_name, watchlist_count)'],
+ ['compare','viewer_name == "Alex"'],
+ ['unquoted','viewer_name = Alex'],
+ ['wrong_variable','user_name = "Alex"'],
+ ['count_string','watchlist_count = "5"'],
+ ['count_compare','watchlist_count == 5'],
+ ['print_literals','print("viewer_name", "watchlist_count")'],
+ ['print_typo','print(viewer_name, watchlist)'],
+ ['print_add','print(viewer_name + watchlist_count)'],
+ ['print_only','print(viewer_name)']
+ ],
+ answer:['name','count','print'], output:'Alex 5',
+ nudge:'Identify two separate assignments: one text value and one whole number. The client also wants to see the stored values, not the names of the variables in quotation marks.',
+ explain:'Variables are assigned with =. Putting variable names in quotes prints the words instead of their stored values.'
+},
+{
+ brand:'Nike',title:'Sneaker Inventory',skill:'Variables',pay:90,xp:45,
+ desc:'Nike needs a quick tool to track a sneaker model and the pairs still in stock.',
+ goal:'Store the string "Air Runner" in shoe_model and the integer 24 in stock, then print both variables.',
+ blocks:[
+ ['model','shoe_model = "Air Runner"'],
+ ['stock','stock = 24'],
+ ['print','print(shoe_model, stock)'],
+ ['comparison','stock == 24'],
+ ['model_noquotes','shoe_model = Air Runner'],
+ ['model_wrongname','shoe = "Air Runner"'],
+ ['stock_text','stock = "24"'],
+ ['stock_wrong','stock = 42'],
+ ['print_quoted','print("shoe_model", "stock")'],
+ ['print_misspelled','print(shoe_model, stocks)'],
+ ['print_one','print(stock)'],
+ ['print_join','print(shoe_model + stock)']
+ ],
+ answer:['model','stock','print'], output:'Air Runner 24',
+ nudge:'Check that shoe_model stores text, stock stores a number, and the output refers to those exact variable names. Watch for blocks that compare instead of assign.',
+ explain:'Strings need quotation marks, integers do not, and == compares values instead of assigning them.'
+},
+{
+ brand:'Amazon',title:'Shipping Fee Calculator',skill:'Functions · def',pay:150,xp:80,
+ desc:'Amazon needs a reusable function that calculates the shipping cost for a package.',
+ goal:'Define shipping_fee(weight) with a colon, set fee to weight * 2, and return the value of fee.',
+ blocks:[
+ ['def','def shipping_fee(weight):'],
+ ['calc','    fee = weight * 2'],
+ ['return','    return fee'],
+ ['no_colon','def shipping_fee(weight)'],
+ ['wrong_param','def shipping_fee(fee):'],
+ ['comparison','    fee == weight * 2'],
+ ['addition','    fee = weight + 2'],
+ ['wrong_name','    cost = weight * 2'],
+ ['print','    print(fee)'],
+ ['return_weight','    return weight'],
+ ['return_text','    return "fee"'],
+ ['unindented','fee = weight * 2']
+ ],
+ answer:['def','calc','return'], output:'shipping_fee(3) → 6',
+ nudge:'A reusable function needs a heading with the correct parameter, an indented calculation that doubles the input, and an indented statement that sends the calculated value back.',
+ explain:'def names the function, weight is a parameter, and return sends back the calculated fee rather than just printing it.'
+},
+{
+ brand:'Spotify',title:'Playlist Duration',skill:'Functions · def',pay:170,xp:90,
+ desc:'Spotify needs a function to estimate the total listening time of a playlist.',
+ goal:'Define total_minutes(songs, minutes_each), multiply the two parameters into total, then return total.',
+ blocks:[
+ ['def','def total_minutes(songs, minutes_each):'],
+ ['calc','    total = songs * minutes_each'],
+ ['return','    return total'],
+ ['missing_param','def total_minutes(songs):'],
+ ['no_colon','def total_minutes(songs, minutes_each)'],
+ ['plus','    total = songs + minutes_each'],
+ ['equals','    total == songs * minutes_each'],
+ ['wrong_variable','    duration = songs * minutes_each'],
+ ['print','    print(total)'],
+ ['return_songs','    return songs'],
+ ['return_string','    return "total"'],
+ ['wrong_indent','total = songs * minutes_each']
+ ],
+ answer:['def','calc','return'], output:'total_minutes(4, 3) → 12',
+ nudge:'The client sends TWO inputs. The function must multiply them, save the result, and return that result instead of only displaying it.',
+ explain:'Parameters hold inputs; multiplication calculates the duration; return makes that result usable by other code.'
+},
+{
+ brand:'Tesla',title:'Vehicle Record',skill:'Classes · class',pay:300,xp:140,
+ desc:'Tesla needs a vehicle record that remembers each car model.',
+ goal:'Create class Vehicle with __init__(self, model), store self.model, then define get_model(self) to return self.model.',
+ blocks:[
+ ['class','class Vehicle:'],
+ ['init','    def __init__(self, model):'],
+ ['assign','        self.model = model'],
+ ['method','    def get_model(self):'],
+ ['return','        return self.model'],
+ ['class_lower','class vehicle:'],
+ ['class_no_colon','class Vehicle'],
+ ['init_no_self','    def __init__(model):'],
+ ['init_typo','    def init(self, model):'],
+ ['local','        model = model'],
+ ['compare','        self.model == model'],
+ ['method_no_self','    def get_model():'],
+ ['return_local','        return model'],
+ ['return_quoted','        return "self.model"']
+ ],
+ answer:['class','init','assign','method','return'], output:'Vehicle("Model Z").get_model() → Model Z',
+ nudge:'A class is a blueprint. First create the class, then its constructor, then save an attribute on self. A second method can return that attribute later. Observe which lines need 4 versus 8 spaces.',
+ explain:'class makes a blueprint, __init__ initializes the object, and self.model stores the data where its methods can find it.'
+},
+{
+ brand:'Disney',title:'Character Creator',skill:'Classes · class',pay:320,xp:150,
+ desc:'Disney needs a character creator that can introduce each character by name.',
+ goal:'Create class Character, initialize self.name, define introduce(self), and return "Hi, I am " plus self.name.',
+ blocks:[
+ ['class','class Character:'],
+ ['init','    def __init__(self, name):'],
+ ['assign','        self.name = name'],
+ ['method','    def introduce(self):'],
+ ['return','        return "Hi, I am " + self.name'],
+ ['lower_class','class character:'],
+ ['class_missing_colon','class Character'],
+ ['init_wrong','    def __init__(name):'],
+ ['init_typo','    def _init_(self, name):'],
+ ['local','        name = name'],
+ ['comparison','        self.name == name'],
+ ['method_no_self','    def introduce():'],
+ ['return_name','        return name'],
+ ['return_literal','        return "Hi, I am self.name"']
+ ],
+ answer:['class','init','assign','method','return'], output:'Character("Milo").introduce() → Hi, I am Milo',
+ nudge:'Check the exact spelling of __init__. Store the name on self so another method can access it. The introduction should combine the text greeting with the saved attribute.',
+ explain:'__init__ sets instance data; self accesses that data in a method, and return produces the greeting.'
+}
+];
+// PCS objectives are derived from Knowledge Pillars official Python Coding Specialist outline.
+// Main career contracts retain their original indices to preserve v6 saves.
+const CORE_PCS=[['2.1'],['2.1'],['5.1'],['5.1'],['8.1'],['8.1']];
+jobs.forEach((job,i)=>{job.track='core';job.pcs=CORE_PCS[i];});
+const BOOSTER_JOBS=[
+ {brand:'Google',title:'Readable Bug Report',skill:'Exam Booster · Fundamentals',pay:80,track:'booster',pcs:['1.2','1.3'],topics:['comments','syntax','variables'],
+ desc:'Organize a tiny issue report so your teammate can understand the code.',
+ goal:'Start with a Python comment about open issues, assign issues the number 3, then print the variable.',
+ blocks:[['comment','# Open support issues'],['assign','issues = 3'],['print','print(issues)'],['js','// Open support issues'],['string','"# Open support issues"'],['wrong','Issues = 3'],['test','issues == 3'],['literal','print("issues")'],['missing','print(issue)'],['other','issue = 3']],
+ answer:['comment','assign','print'],output:'3',nudge:'Use # for a Python comment, then = to store an integer. Python variable names are case-sensitive.',explain:'A # starts a comment, identifiers are case-sensitive, and print(issues) displays the stored number.'},
+ {brand:'Canva',title:'Coupon Price Fix',skill:'Exam Booster · Operators',pay:110,track:'booster',pcs:['2.1','2.2'],topics:['variables','casting','operators','assignment'],
+ desc:'A checkout total arrives as text and needs a numerical discount.',
+ goal:'Store "20" in price_text, convert it with int(), subtract 5 into total, then print total.',
+ blocks:[['txt','price_text = "20"'],['cast','price = int(price_text)'],['calc','total = price - 5'],['print','print(total)'],['badcast','price = int("price_text")'],['compare','total == price - 5'],['plus','total = price + 5'],['badtext','price_text = 20'],['wrong','price = float("twenty")'],['string','total = price_text - 5'],['literal','print("total")'],['name','print(totals)']],
+ answer:['txt','cast','calc','print'],output:'15',nudge:'A number inside quotation marks is text. Convert it before subtracting the discount.',explain:'int() converts numeric text into an integer; - calculates a discount; = stores each result.'},
+ {brand:'Starbucks',title:'Loyalty Status',skill:'Exam Booster · Conditionals',pay:125,track:'booster',pcs:['3.1','3.2'],topics:['conditionals','operators','variables'],
+ desc:'A points system awards Gold status to customers with at least 100 points.',
+ goal:'Assign points = 120 and active = True; if points >= 100 AND active, print Gold member, otherwise print Keep earning.',
+ blocks:[['points','points = 120'],['active','active = True'],['if','if points >= 100 and active:'],['gold','    print("Gold member")'],['else','else:'],['more','    print("Keep earning")'],['wrong_if','if points => 100 and active:'],['too_high','if points > 150 and active:'],['wrong_logic','if points >= 100 or active:'],['wrong_bool','active = "True"'],['compare','points == 120'],['wrong_indent','print("Gold member")'],['wrong_case','    print("gold member")'],['elif','elif:'],['missing_colon','else'],['extra','    print(points)']],
+ answer:['points','active','if','gold','else','more'],output:'Gold member',nudge:'The and operator requires both tests to be true. Also remember >= means greater than or equal, and if/else bodies need indentation.',explain:'if and else select a branch; the and operator requires BOTH the points threshold and active membership.'},
+ {brand:'FedEx',title:'Package Label Loop',skill:'Exam Booster · Loops',pay:135,track:'booster',pcs:['4.1','6.1'],topics:['loops','lists','variables'],
+ desc:'Generate a list of package labels numbered 1 through 3.',
+ goal:'Make an empty labels list, loop over range(1, 4), append each number, and print the list.',
+ blocks:[['list','labels = []'],['for','for package in range(1, 4):'],['append','    labels.append(package)'],['print','print(labels)'],['wrongrange','for package in range(3):'],['wrongname','    label.append(package)'],['noindent','labels.append(package)'],['badlist','labels = {}'],['printinside','    print(labels)'],['string','    labels.append("package")'],['equals','labels == []'],['no_colon','for package in range(1, 4)']],
+ answer:['list','for','append','print'],output:'[1, 2, 3]',nudge:'range(1, 4) includes 1, 2, and 3. An append inside the loop runs once for each value.',explain:'for repeats a block for each item in range(...), and append adds new items to a list.'},
+ {brand:'Spotify',title:'Default Replay Tool',skill:'Exam Booster · Functions',pay:165,track:'booster',pcs:['5.2'],topics:['def','parameters','return'],
+ desc:'Create a replay helper that works even when the caller forgets to choose a repeat count.',
+ goal:'Define repeat_hook(hook, times=2), return hook * times, and print repeat_hook("la").',
+ blocks:[['def','def repeat_hook(hook, times=2):'],['return','    return hook * times'],['call','print(repeat_hook("la"))'],['missing','def repeat_hook(hook, times):'],['wrong','def repeat_hook(times=2, hook):'],['badreturn','    return hook + times'],['print','    print(hook * times)'],['literal','    return "hook * times"'],['colon','def repeat_hook(hook, times=2)'],['wrongcall','print(repeat_hook())'],['nocall','repeat_hook("la")']],
+ answer:['def','return','call'],output:'lala',nudge:'A default parameter takes effect if the caller does not provide that argument. A function returns the result so it can be printed.',explain:'times=2 is a default argument; def defines the function and return provides reusable output.'},
+ {brand:'Apple',title:'Device Inventory List',skill:'Exam Booster · Lists',pay:140,track:'booster',pcs:['6.1'],topics:['lists','variables','print'],
+ desc:'Add a new device to the inventory and display the third product.',
+ goal:'Create devices = ["Phone", "Tablet"], append "Laptop", then print item at index 2.',
+ blocks:[['list','devices = ["Phone", "Tablet"]'],['append','devices.append("Laptop")'],['print','print(devices[2])'],['dict','devices = {"Phone", "Tablet"}'],['wrong','devices.add("Laptop")'],['index','print(devices[3])'],['first','print(devices[1])'],['quoted','print("devices[2]")'],['assignment','devices == ["Phone", "Tablet"]'],['wrongname','device.append("Laptop")'],['wrongindent','    devices.append("Laptop")']],
+ answer:['list','append','print'],output:'Laptop',nudge:'Python lists begin at index 0, so the third element has index 2. .append adds an item to the end.',explain:'Lists hold ordered items; append updates the list, and square-bracket indexes retrieve individual entries.'},
+ {brand:'DoorDash',title:'Customer Order Lookup',skill:'Exam Booster · Dictionaries',pay:155,track:'booster',pcs:['6.5'],topics:['dictionaries','variables','print'],
+ desc:'Read the product name from a customer order record.',
+ goal:'Create an order dictionary with item = "pizza" and quantity = 2, then print the value stored under "item".',
+ blocks:[['dict','order = {"item": "pizza", "quantity": 2}'],['print','print(order["item"])'],['list','order = ["pizza", 2]'],['wrongkey','print(order["items"])'],['literal','print("item")'],['dot','print(order.item)'],['string','order = {item: pizza, quantity: 2}'],['compare','order == {"item": "pizza", "quantity": 2}'],['index','print(order[0])'],['other','print(order["quantity"])']],
+ answer:['dict','print'],output:'pizza',nudge:'Dictionary values are retrieved by their keys, not by their numeric positions.',explain:'Dictionaries store key:value pairs. order["item"] accesses the value for the item key.'},
+ {brand:'Adobe',title:'Circle Artwork Helper',skill:'Exam Booster · Modules',pay:195,track:'booster',pcs:['7.1'],topics:['modules','operators','variables'],
+ desc:'Use Python’s math module to calculate the area of a round sticker.',
+ goal:'Import math, set radius to 3, calculate area with math.pi * radius ** 2, then print the area rounded to 2 decimals.',
+ blocks:[['import','import math'],['radius','radius = 3'],['area','area = math.pi * radius ** 2'],['print','print(round(area, 2))'],['capital','import Math'],['from','import pi'],['badarea','area = math.pi * radius ^ 2'],['square','area = math.pi * radius * 2'],['notpi','area = pi * radius ** 2'],['wrongprint','print(area, 2)'],['string','radius = "3"'],['compare','radius == 3']],
+ answer:['import','radius','area','print'],output:'28.27',nudge:'To use math.pi, first import math. In Python, ** raises to a power; ^ is NOT exponentiation.',explain:'import loads a module, math.pi provides pi, and ** performs exponentiation.'},
+ {brand:'Tesla',title:'Fleet Inheritance Upgrade',skill:'Exam Booster · OOP',pay:285,track:'booster',pcs:['8.2'],topics:['class','inheritance','method','return'],
+ desc:'Create a Scooter that inherits the start behavior of a Vehicle.',
+ goal:'Define Vehicle with start(self) returning "Ready"; define Scooter(Vehicle) with pass; print Scooter().start().',
+ blocks:[['parent','class Vehicle:'],['method','    def start(self):'],['return','        return "Ready"'],['child','class Scooter(Vehicle):'],['pass','    pass'],['print','print(Scooter().start())'],['parentwrong','class vehicle:'],['methodwrong','    def start():'],['wrongreturn','        print("Ready")'],['noinherit','class Scooter:'],['badpass','pass'],['quoted','print("Scooter().start()")'],['printwrong','print(Vehicle.start())'],['noc','class Scooter(Vehicle)']],
+ answer:['parent','method','return','child','pass','print'],output:'Ready',nudge:'A subclass inherits methods from its parent class. pass can stand in for an empty subclass body.',explain:'class Scooter(Vehicle) inherits Vehicle.start, and Scooter().start() runs the inherited method.'},
+ {brand:'Microsoft',title:'Friendly Error Message',skill:'Exam Booster · Exceptions',pay:190,track:'booster',pcs:['9.2'],topics:['exceptions','return','print'],
+ desc:'Protect a calculation and show a helpful message when division by zero occurs.',
+ goal:'Use try, attempt 12 / 0, catch ZeroDivisionError, and print "Cannot divide by zero".',
+ blocks:[['try','try:'],['calc','    result = 12 / 0'],['except','except ZeroDivisionError:'],['print','    print("Cannot divide by zero")'],['wrongexcept','except ValueError:'],['noexcept','except ZeroDivisionError'],['wrongindent','result = 12 / 0'],['noindent','print("Cannot divide by zero")'],['exceptall','except:'],['compare','    result == 12 / 0'],['literal','    print("ZeroDivisionError")']],
+ answer:['try','calc','except','print'],output:'Cannot divide by zero',nudge:'The risky line belongs under try. The specific handler should be except ZeroDivisionError: and its output must be indented.',explain:'try runs code that may fail, while except ZeroDivisionError handles an attempted division by zero.'},
+ {brand:'Dropbox',title:'Save the Project Status',skill:'Exam Booster · File I/O',pay:210,track:'booster',pcs:['10.1'],topics:['files','print'],
+ desc:'Save a short status message into a text file for the client.',
+ goal:'Open status.txt in write mode using with, write "Ready", then print "Status saved".',
+ blocks:[['open','with open("status.txt", "w") as file:'],['write','    file.write("Ready")'],['print','print("Status saved")'],['read','with open("status.txt", "r") as file:'],['wrongfile','with open("status", "w") as file:'],['writename','    file.write(Ready)'],['wrongmode','with open("status.txt", "a") as file:'],['notindented','file.write("Ready")'],['printword','print("Ready")'],['wrongobject','    files.write("Ready")'],['compare','file == "Ready"']],
+ answer:['open','write','print'],output:'status.txt contains Ready; console: Status saved',nudge:'Use "w" to write a file and indent file.write(...) under the with statement.',explain:'with open(..., "w") opens a file for writing and closes it automatically; write stores the text.'}
+];
+jobs.push(...BOOSTER_JOBS);
+const PCS_DOMAINS=[
+ [1,'Python fundamentals'],[2,'Variables & operators'],[3,'Conditional statements'],[4,'Loops'],
+ [5,'Functions & generators'],[6,'Data structures'],[7,'Modules & packages'],
+ [8,'Classes & OOP'],[9,'Events & exceptions'],[10,'File operations']
+];
+const PCS_OBJECTIVES={
+ '1.2':'Syntax and indentation','1.3':'Comments',
+ '2.1':'Variables, types and casting','2.2':'Operators and expressions',
+ '3.1':'Logical operators','3.2':'if / elif / else',
+ '4.1':'for loops and range','5.1':'Create functions','5.2':'Call and use functions',
+ '6.1':'Lists','6.5':'Dictionaries','7.1':'Modules',
+ '8.1':'Classes and objects','8.2':'Inheritance','9.2':'Exceptions','10.1':'File reading/writing'
+};
+const glossary={variables:{name:'Variables',definition:'A variable is a named place to store information. Use = to assign a value, then refer to the variable by name.',example:'viewer_name = "Alex"\nwatchlist_count = 5\nprint(viewer_name, watchlist_count)',tip:'Strings go in quotes. Numbers usually do not.'},assignment:{name:'= versus ==',definition:'One equals sign (=) assigns a value to a variable. Two equals signs (==) check whether two values are equal.',example:'stock = 24       # Store 24\nstock == 24      # Check: is it 24?',tip:'Writing == by mistake will not create a variable.'},def:{name:'def (functions)',definition:'The def keyword starts a function. A function groups reusable code that runs when you call it. Remember the parentheses, colon, and indentation.',example:'def double(number):\n    return number * 2\n\nprint(double(3))   # 6',tip:'A function can take inputs called parameters.'},parameters:{name:'Parameters',definition:'Parameters are variable names in a function definition. They receive values when the function is called.',example:'def shipping_fee(weight):\n    return weight * 2\n\nshipping_fee(3)   # weight becomes 3',tip:'You can use multiple parameters separated by commas.'},return:{name:'return',definition:'return sends a value back to the code that called a function. It also stops that function at that point.',example:'def add(a, b):\n    return a + b\n\ntotal = add(2, 4)   # 6',tip:'Unlike print(), return lets other code use the calculated result.'},class:{name:'class',definition:'A class is a blueprint for creating objects. Each object can have its own data (attributes) and actions (methods).',example:'class Vehicle:\n    def __init__(self, model):\n        self.model = model\n\ncar = Vehicle("Model Z")',tip:'Class names are usually written in PascalCase, like Vehicle or Character.'},init:{name:'__init__',definition:'__init__ is a special method Python runs when you create an object. Use it to give the object its starting attributes.',example:'class Character:\n    def __init__(self, name):\n        self.name = name',tip:'The name has two underscores before and two after init.'},self:{name:'self',definition:'self refers to the current object. self.name stores a value on that specific object so its methods can use it later.',example:'class Character:\n    def __init__(self, name):\n        self.name = name\n\n    def introduce(self):\n        return self.name',tip:'self is the first parameter in instance methods.'},method:{name:'Methods',definition:'A method is a function defined inside a class. Methods can work with attributes on the object using self.',example:'class Vehicle:\n    def get_model(self):\n        return self.model',tip:'A class can include several methods to perform different actions.'},print:{name:'print()',definition:'print() displays information in the console. It is useful to show output and check what your program does.',example:'name = "Alex"\nprint(name)  # Alex',tip:'print() displays a value; return hands a value back to other code.'}};
+Object.assign(glossary,{
+ syntax:{name:'Python syntax & indentation',definition:'Python statements use exact spelling, punctuation and indentation. Python is case-sensitive.',example:'count = 3\nif count > 0:\n    print(count)',tip:'Indent the body of an if, for, function or class by 4 spaces.'},
+ comments:{name:'# Comments',definition:'A # starts a single-line Python comment. Python ignores comments when running code.',example:'# Number of open issues\nissues = 3\nprint(issues)',tip:'Python comments use #, not JavaScript //.'},
+ casting:{name:'int() and type conversion',definition:'int() converts a numeric string into an integer, so it can be used in arithmetic.',example:'text = "20"\nprice = int(text)\nprint(price - 5)  # 15',tip:'"20" is a string; 20 is an integer.'},
+ operators:{name:'Python operators',definition:'Use +, -, *, / for arithmetic, ** for powers, and >=, <, == for comparison.',example:'cost = 10 - 2\narea = 3 ** 2\nprint(cost >= 5)  # True',tip:'^ is not exponentiation in Python. Use **.'},
+ conditionals:{name:'if / else / and',definition:'An if block runs when its condition is True. The and operator requires both parts of a condition to be true; else runs when the condition is false.',example:'points = 120\nactive = True\nif points >= 100 and active:\n    print("Gold member")\nelse:\n    print("Keep earning")',tip:'Keep a colon at the end of each branch heading and indent its body.'},
+ loops:{name:'for / range()',definition:'A for loop repeats its indented body for values from a sequence. range(start, stop) excludes the stop value.',example:'for number in range(1, 4):\n    print(number)  # 1, 2, 3',tip:'range(1, 4) produces 1, 2, and 3.'},
+ lists:{name:'Lists / append()',definition:'A list stores an ordered collection of values. List indexes start at zero; append() adds an element.',example:'items = ["Phone", "Tablet"]\nitems.append("Laptop")\nprint(items[2])',tip:'The third item is at index 2.'},
+ dictionaries:{name:'Dictionaries',definition:'A dictionary stores values under named keys. Use brackets with a key to retrieve a value.',example:'order = {"item": "pizza", "quantity": 2}\nprint(order["item"])',tip:'Access order["item"], not order[0].'},
+ modules:{name:'import and modules',definition:'A module is reusable Python code. Use import to access its names, such as math.pi.',example:'import math\nprint(round(math.pi * 3 ** 2, 2))',tip:'Import the module before using it.'},
+ inheritance:{name:'Inheritance',definition:'A child class can reuse a parent class’s methods. Write Child(Parent) to inherit.',example:'class Vehicle:\n    def start(self):\n        return "Ready"\nclass Scooter(Vehicle):\n    pass',tip:'An inherited method can be called on a child object.'},
+ exceptions:{name:'try / except',definition:'Use try for a statement that might raise an error, and except to handle a specific exception.',example:'try:\n    result = 12 / 0\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")',tip:'Catching a specific error is clearer than a bare except.'},
+ files:{name:'with open() / write()',definition:'Use with open(filename, mode) to work with a file. Mode "w" writes; mode "r" reads.',example:'with open("status.txt", "w") as file:\n    file.write("Ready")',tip:'The with statement closes the file when the block finishes.'}
+});
+function keywordFor(code){
+ const t=code.trim();
+ if(t.startsWith('#')||t.startsWith('//'))return 'comments';
+ if(t.startsWith('import ')||t.startsWith('from '))return 'modules';
+ if(t.startsWith('with open(')||t.includes('.write('))return 'files';
+ if(t.startsWith('try:')||t.startsWith('except'))return 'exceptions';
+ if(t.startsWith('if ')||t.startsWith('elif')||t.startsWith('else:'))return 'conditionals';
+ if(t.startsWith('for ')||t.startsWith('while '))return 'loops';
+ if(t.startsWith('class ')&&t.includes('('))return 'inheritance';
+ if(t.startsWith('class '))return 'class';
+ if(t.includes('def __init__'))return 'init';
+ if(t.startsWith('def '))return 'def';
+ if(t.startsWith('return '))return 'return';
+ if(t.includes('self.'))return 'self';
+ if(t.includes('.append(')||t.includes(' = ['))return 'lists';
+ if(t.includes(' = {')||t.includes('order['))return 'dictionaries';
+ if(t.includes('int(')||t.includes('float('))return 'casting';
+ if(t.includes('=='))return 'assignment';
+ if(t.includes('**')||t.includes('>=')||t.includes(' ^ '))return 'operators';
+ if(t.startsWith('print('))return 'print';
+ return 'variables';
+}
+function renderKeywords(){
+ const map={Variables:['variables','assignment','print'],'Functions · def':['def','parameters','return'],'Classes · class':['class','init','self','method','return']};
+ const topics=jobs[current].topics||map[jobs[current].skill]||['variables'];
+ $('keywordChips').replaceChildren();
+ topics.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='keyword-chip';b.textContent='ⓘ '+glossary[k].name;b.onclick=()=>openHelp(k);$('keywordChips').append(b)});
+}
+function openHelp(key){const d=glossary[key]||glossary.variables;$('helpTitle').textContent=d.name;$('helpDefinition').textContent=d.definition;$('helpExample').textContent=d.example;$('helpTip').textContent='⭐ '+d.tip;$('helpOverlay').classList.remove('hide');$('helpClose').focus()}
+function closeHelp(){$('helpOverlay').classList.add('hide')}
+
+const EMERGENCY_TICKETS=[
+ {id:'profile-login',title:'Profile Login Failure',skill:'Variables',pay:55,
+  brief:'A client says the profile page crashes. Store the name Nia and print the value instead of an undefined variable.',
+  broken:'viewer == "Nia"\nprint(viewer)',prefix:'',middle:'',suffix:'',
+  choices:[['assign','viewer = "Nia"'],['print','print(viewer)'],['compare','viewer == "Nia"','NameError',"name 'viewer' is not defined"],['quoted','print("viewer")','AssertionError','Printed the word viewer instead of its value'],['name','name = "Nia"','NameError',"name 'viewer' is not defined"],['vprint','print(viewers)','NameError',"name 'viewers' is not defined"],['wrongnum','viewer = 9','AssertionError','Expected the text Nia'],['wrongplus','print(viewer + 1)','TypeError','can only concatenate str to str']],
+  answer:['assign','print'],output:'Nia',explain:'Variables need = to store data. print(viewer) then shows the stored value.'},
+ {id:'stock-alert',title:'Inventory Alert Crash',skill:'Variables',pay:50,
+  brief:'A store tracker compares stock before saving it. Set stock to 8 and print the quantity.',
+  broken:'stock == 8\nprint("stock")',prefix:'',middle:'',suffix:'',
+  choices:[['set','stock = 8'],['print','print(stock)'],['compare','stock == 8','NameError',"name 'stock' is not defined"],['text','stock = "8"','AssertionError','Expected an integer, not text'],['literal','print("stock")','AssertionError','Printed a word instead of a value'],['other','print(count)','NameError',"name 'count' is not defined"],['wrong','stock = 0','AssertionError','Stock must be 8'],['bad','print(stock + " units")','TypeError','cannot concatenate int and str']],
+  answer:['set','print'],output:'8',explain:'The numeric value 8 is not quoted, and an assigned variable can be passed to print().'},
+ {id:'order-total',title:'Checkout Price Bug',skill:'Variables',pay:60,
+  brief:'The checkout system is adding text to a number. Store the price as an integer 12, then print price + 3.',
+  broken:'price = "12"\nprint(price + 3)',prefix:'',middle:'',suffix:'',
+  choices:[['set','price = 12'],['print','print(price + 3)'],['text','price = "12"','TypeError',"can only concatenate str (not 'int') to str"],['literal','print("price + 3")','AssertionError','Printed literal text'],['compare','price == 12','NameError',"name 'price' is not defined"],['add','print(price + "3")','TypeError','unsupported operand types'],['wrong','price = 15','AssertionError','Incorrect starting price'],['other','print(total)','NameError',"name 'total' is not defined"]],
+  answer:['set','print'],output:'15',explain:'Keep numeric amounts as integers so Python can perform arithmetic.'},
+ {id:'square-endpoint',title:'Calculator API Offline',skill:'Functions · def',pay:70,
+  brief:'The calculator service has a broken function. Repair the header and return its calculation so square(4) gives 16.',
+  broken:'def square(number)\n    print(number * number)\nprint(square(4))',prefix:'',middle:'',suffix:'print(square(4))',
+  choices:[['def','def square(number):'],['return','    return number * number'],['nocolon','def square(number)','SyntaxError',"expected ':'"],['out','    print(number * number)','AssertionError','print() is not return'],['wrongname','def squares(number):','NameError',"name 'square' is not defined"],['wrong','    return number + number','AssertionError','Expected 16'],['noindent','return number * number','SyntaxError',"'return' outside function"],['quote','    return "number * number"','AssertionError','Returned text instead of a number']],
+  answer:['def','return'],output:'16',explain:'Functions need def, parentheses, a colon, and an indented return statement.'},
+ {id:'tax-endpoint',title:'Tax Calculator Outage',skill:'Functions · def',pay:65,
+  brief:'A pricing function is returning a string instead of a number. Correct the def header and return price + 2.',
+  broken:'def add_tax(price)\n    return "price + 2"\nprint(add_tax(5))',prefix:'',middle:'',suffix:'print(add_tax(5))',
+  choices:[['def','def add_tax(price):'],['return','    return price + 2'],['wrongdef','def add_tax():','TypeError','takes 0 positional arguments but 1 was given'],['print','    print(price + 2)','AssertionError','This function must return the result'],['text','    return "price + 2"','AssertionError','Returned text instead of an expression'],['bad','    return price - 2','AssertionError','Incorrect calculation'],['colon','def add_tax(price)','SyntaxError',"expected ':'"],['noindent','return price + 2','SyntaxError',"'return' outside function"]],
+  answer:['def','return'],output:'7',explain:'return gives the result to the calling code; quotes would create a string.'},
+ {id:'shipping-endpoint',title:'Shipping Function Failure',skill:'Functions · def',pay:75,
+  brief:'The shipping calculator compares a fee instead of assigning it, then returns a string. Repair both statements.',
+  broken:'def shipping_fee(weight):\n    fee == weight * 2\n    return "fee"\nprint(shipping_fee(4))',prefix:'def shipping_fee(weight):',middle:'',suffix:'print(shipping_fee(4))',
+  choices:[['set','    fee = weight * 2'],['return','    return fee'],['compare','    fee == weight * 2','NameError',"name 'fee' is not defined"],['text','    return "fee"','AssertionError','Returned the string fee'],['bad','    fee = weight + 2','AssertionError','Wrong shipping formula'],['noindent','fee = weight * 2','IndentationError','expected an indented block'],['print','    print(fee)','AssertionError','The caller needs the returned value'],['other','    return weight','AssertionError','Returned weight instead of fee']],
+  answer:['set','return'],output:'8',explain:'Assign with =, then return the variable without quotes.'},
+ {id:'robot-profile',title:'Robot Profile Service Down',skill:'Classes · class',pay:85,
+  brief:'A robot profile has a class definition error and does not store its name on the object. Fix both lines.',
+  broken:'class Robot\n    def __init__(self, name):\n        name = name\nrobot = Robot("Ada")\nprint(robot.name)',prefix:'',middle:'    def __init__(self, name):',suffix:'robot = Robot("Ada")\nprint(robot.name)',
+  choices:[['class','class Robot:'],['attr','        self.name = name'],['no-colon','class Robot','SyntaxError',"expected ':'"],['wrong','        name = name','AttributeError',"'Robot' object has no attribute 'name'"],['single','    def __init__(name):','TypeError','missing self parameter'],['text','        self.name = "name"','AssertionError','Stored the word name'],['global','        Robot.name = name','AssertionError','Use an instance attribute'],['wrongclass','class Robots:','NameError',"name 'Robot' is not defined"]],
+  answer:['class','attr'],output:'Ada',explain:'class needs a colon, and self.name stores data on each Robot object.'},
+ {id:'customer-constructor',title:'Customer Object Failure',skill:'Classes · class',pay:90,
+  brief:'The customer object throws an error when created. Fix its __init__ header and save the customer name.',
+  broken:'class Customer:\n    def __init__(name):\n        name = name\nc = Customer("Lee")\nprint(c.name)',prefix:'class Customer:',middle:'',suffix:'c = Customer("Lee")\nprint(c.name)',
+  choices:[['init','    def __init__(self, name):'],['attr','        self.name = name'],['wronginit','    def init(self, name):','TypeError','Customer() takes no arguments'],['missing','    def __init__(name):','TypeError','constructor needs self'],['nonself','        name = name','AttributeError',"'Customer' object has no attribute 'name'"],['wrongattr','        self.names = name','AttributeError',"'Customer' object has no attribute 'name'"],['noindent','def __init__(self, name):','IndentationError','method must be indented in class'],['text','        self.name = "name"','AssertionError','Stores literal name']],
+  answer:['init','attr'],output:'Lee',explain:'__init__(self, name) receives the input, and self.name saves it on the object.'},
+ {id:'score-method',title:'Leaderboard Method Crash',skill:'Classes · class',pay:95,
+  brief:'A leaderboard object cannot retrieve its points. Add self to the method and return the object’s own points.',
+  broken:'class Score:\n    def __init__(self, points):\n        self.points = points\n    def get_points():\n        return points\ns = Score(10)\nprint(s.get_points())',prefix:'class Score:\n    def __init__(self, points):\n        self.points = points',middle:'',suffix:'s = Score(10)\nprint(s.get_points())',
+  choices:[['method','    def get_points(self):'],['return','        return self.points'],['noself','    def get_points():','TypeError','takes 0 positional arguments but 1 was given'],['returnname','        return points','NameError',"name 'points' is not defined"],['wrong','        return 0','AssertionError','Points should be 10'],['print','        print(self.points)','AssertionError','Method must return the points'],['wrongmethod','    def points(self):','AttributeError',"'Score' object has no attribute 'get_points'"],['plain','    return self.points','IndentationError','return must be in the method']],
+  answer:['method','return'],output:'10',explain:'Instance methods take self and use self.points to access their own object data.'}
+];
+
+/* Optional freelance conversations: original fictional client dialogues and two-line Python fixes. */
+const CLIENT_REQUESTS=[
+ {id:'call-profile',source:'phone',person:'Riley',face:'👩🏾‍💼',title:'Customer Name Tag',skill:'Variables',pay:40,
+  greeting:'Hi! My shop checkout needs a name tag before we can open.',question:'The label must show the stored name, not the word customer.',task:'Create a customer variable storing "Mia", then print its value.',prefix:'',middle:'',suffix:'',expected:'Mia',
+  choices:[['set','customer = "Mia"'],['print','print(customer)'],['compare','customer == "Mia"','NameError',"name 'customer' is not defined"],['literal','print("customer")','AssertionError','Printed text instead of the stored customer'],['unquoted','customer = Mia','NameError',"name 'Mia' is not defined"],['typo','print(customers)','NameError',"name 'customers' is not defined"]],answer:['set','print'],why:'= assigns the string to customer. print(customer) outputs its value.'},
+ {id:'call-return',source:'phone',person:'Noah',face:'🧑🏻‍💼',title:'Discount Hotline',skill:'Functions · def',pay:65,
+  greeting:'Hello! Our shop is giving customers $5 off and the total function is broken.',question:'We need to pass in the price and get a new number back.',task:'Write final_price(price) that returns price minus 5.',prefix:'',middle:'',suffix:'print(final_price(20))',expected:'15',
+  choices:[['def','def final_price(price):'],['return','    return price - 5'],['baddef','def final_price(price)','SyntaxError',"expected ':'"],['text','    return "price - 5"','AssertionError','Returned text instead of an amount'],['print','    print(price - 5)','AssertionError','Function must return a value'],['plus','    return price + 5','AssertionError','Added instead of subtracting the discount']],answer:['def','return'],why:'def creates a reusable function and return sends the calculated amount back.'},
+ {id:'call-gadget',source:'phone',person:'Avery',face:'👩🏼‍💼',title:'Gadget Class Repair',skill:'Classes · class',pay:80,
+  greeting:'Our gadget tracker cannot remember a product name. Can you fix the class?',question:'Each gadget object needs its own name property.',task:'Define the Gadget class and store the name using self.name.',prefix:'',middle:'    def __init__(self, name):',suffix:'gadget = Gadget("Orion")\nprint(gadget.name)',expected:'Orion',
+  choices:[['class','class Gadget:'],['attr','        self.name = name'],['nocolon','class Gadget','SyntaxError',"expected ':'"],['local','        name = name','AttributeError',"'Gadget' object has no attribute 'name'"],['literal','        self.name = "name"','AssertionError','Saved text rather than the input'],['wrongclass','class Gadgets:','NameError',"name 'Gadget' is not defined"]],answer:['class','attr'],why:'class starts a blueprint; self.name stores the property on this gadget.'},
+ {id:'visit-tickets',source:'visitor',person:'Jules',face:'🧑🏽‍💼',title:'Ticket Counter',skill:'Variables',pay:45,
+  greeting:'Hey, I came by to get help tracking tickets sold at my event.',question:'We sold 18 tickets, so the console must display 18.',task:'Save 18 as tickets_sold and display its value.',prefix:'',middle:'',suffix:'',expected:'18',
+  choices:[['set','tickets_sold = 18'],['print','print(tickets_sold)'],['string','tickets_sold = "18"','AssertionError','Stored a string instead of an integer'],['compare','tickets_sold == 18','NameError',"name 'tickets_sold' is not defined"],['literal','print("tickets_sold")','AssertionError','Printed the variable name as text'],['typo','print(ticket_sold)','NameError',"name 'ticket_sold' is not defined"]],answer:['set','print'],why:'A numeric variable is created with =. Printing its name displays 18.'},
+ {id:'visit-greeting',source:'visitor',person:'Kai',face:'🧑🏿‍💼',title:'Welcome Message',skill:'Functions · def',pay:65,
+  greeting:'Hi there! I need a greeting function for my new online community.',question:'When a member named Ava joins, the screen should say Hi Ava.',task:'Define greet(name) and return "Hi " plus the supplied name.',prefix:'',middle:'',suffix:'print(greet("Ava"))',expected:'Hi Ava',
+  choices:[['def','def greet(name):'],['return','    return "Hi " + name'],['nocolon','def greet(name)','SyntaxError',"expected ':'"],['literal','    return "Hi name"','AssertionError','Displayed the word name'],['print','    print("Hi " + name)','AssertionError','The function should return the greeting'],['missing','def greet():','TypeError','takes 0 positional arguments but 1 was given']],answer:['def','return'],why:'The parameter name receives Ava. return builds the greeting dynamically.'},
+ {id:'visit-book',source:'visitor',person:'Morgan',face:'👩🏿‍💼',title:'Library Book Tracker',skill:'Classes · class',pay:85,
+  greeting:'I run a small library, and each Book object needs to remember its own title.',question:'The class constructor already accepts a title. The object just needs to save it.',task:'Start a Book class and store the provided title with self.title.',prefix:'',middle:'    def __init__(self, title):',suffix:'book = Book("Python 101")\nprint(book.title)',expected:'Python 101',
+  choices:[['class','class Book:'],['attr','        self.title = title'],['missing','class Book','SyntaxError',"expected ':'"],['local','        title = title','AttributeError',"'Book' object has no attribute 'title'"],['text','        self.title = "title"','AssertionError','Stored literal text instead of the title'],['wrong','class Books:','NameError',"name 'Book' is not defined"]],answer:['class','attr'],why:'__init__ runs when the object is created, and self.title stores the supplied title.'}
+];
+const SHOP_ITEMS=[
+ {id:'lamp',title:'Golden Desk Lamp',emoji:'💡',cost:55,desc:'Bring a warm glow to your desk for late-night coding sessions.',officeId:'upgradeLamp'},
+ {id:'chair',title:'Cloud Comfort Chair',emoji:'🪑',cost:130,desc:'Give your workstation a cozy new chair.',officeId:'upgradeChair'},
+ {id:'screen',title:'Second Monitor',emoji:'🖥️',cost:245,desc:'Add a shiny extra display to your coding setup.',officeId:'upgradeScreen'},
+ {id:'neon',title:'Neon Python Sign',emoji:'✨',cost:355,desc:'Show off your coding career with a glowing PY.CODE wall sign.',officeId:'upgradeNeon'},
+ {id:'plant',title:'Deluxe Blooming Plant',emoji:'🌺',cost:85,desc:'A colorful desk-side plant for your studio.',officeId:'upgradePlant'},
+ {id:'art',title:'Creative Wall Art',emoji:'🎨',cost:110,desc:'Add a pop of color above your workstation.',officeId:'upgradeArt'},
+ {id:'cat',title:'Office Coding Cat',emoji:'🐈',cost:175,desc:'Your quietest and cutest coding buddy.',officeId:'upgradeCat'},
+ {id:'duck',title:'Programming Duck',emoji:'🦆',cost:95,desc:'A rubber duck for talking through bugs and code ideas.',officeId:'upgradeDuck'},
+ {id:'shelf',title:'Tech Bookshelf',emoji:'📚',cost:225,desc:'Display your favorite programming books.',officeId:'upgradeShelf'},
+ {id:'headphones',title:'Studio Headphones',emoji:'🎧',cost:185,desc:'Add a listening station to your desk.',officeId:'upgradeHeadphones'},
+ {id:'console',title:'Break-Time Game Console',emoji:'🎮',cost:290,desc:'Treat yourself after a tough client contract.',officeId:'upgradeConsole'},
+ {id:'coffee',title:'Espresso Machine',emoji:'☕',cost:340,desc:'Fuel long coding sessions with fresh coffee.',officeId:'upgradeCoffee'},
+ {id:'leds',title:'Rainbow LED Lighting',emoji:'🌈',cost:405,desc:'Illuminate your studio with a colorful glow.',officeId:'upgradeLeds'}
+];
+const HINT_COST={nudge:15,debug:35};
+const SAVE_KEY='pythonFreelancer-v6';
+function readSave(){try{const value=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');return value&&typeof value==='object'?value:{}}catch(e){return {}}}
+const saved=readSave();
+const validIds=new Set(SHOP_ITEMS.map(s=>s.id));
+let cash=Number.isFinite(saved.cash)?Math.max(0,Math.floor(saved.cash)):0;
+let completed=new Set(Array.isArray(saved.completed)?saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<jobs.length):[]);
+let owned=new Set(Array.isArray(saved.owned)?saved.owned.filter(id=>validIds.has(id)):[]);
+let purchasedHints={};
+if(saved.purchasedHints&&typeof saved.purchasedHints==='object'){
+ for(const [k,v] of Object.entries(saved.purchasedHints))if(Number.isInteger(+k)&&+k>=0&&+k<jobs.length&&Array.isArray(v))purchasedHints[k]=v.filter(kind=>kind==='nudge'||kind==='debug');
+}
+let current=0,chosen=[],availableBlocks=[],mixNumber=0,x=20,y=69;
+let mixHistory=[],mixCursor=-1;
+let shopReturn='officePanel';
+let drafts=(saved.drafts&&typeof saved.drafts==='object'&&!Array.isArray(saved.drafts))?saved.drafts:{};
+let failures=(saved.failures&&typeof saved.failures==='object'&&!Array.isArray(saved.failures))?saved.failures:{};
+let tried=(saved.tried&&typeof saved.tried==='object'&&!Array.isArray(saved.tried))?saved.tried:{};
+let lastJob=Number.isInteger(saved.lastJob)&&saved.lastJob>=0&&saved.lastJob<jobs.length?saved.lastJob:null;
+let emergencySolved=Number.isInteger(saved.emergencySolved)?Math.max(0,Math.min(10000,saved.emergencySolved)):0;
+let emergencyDismissed=Number.isInteger(saved.emergencyDismissed)?Math.max(0,Math.min(10000,saved.emergencyDismissed)):0;
+let emergencyMotionOff=!!saved.emergencyMotionOff;
+const OFFICE_QUIZ=[
+ {id:'var-1',topic:'Variables',prompt:'Which line stores a customer name correctly?',code:'# Save the customer name as text',choices:['customer = "Ava"','customer == "Ava"','customer = Ava'],correct:0,why:'Use = to assign text. Strings need quotation marks.'},
+ {id:'var-2',topic:'Variables',prompt:'Which statement creates a number variable?',code:'# Store 8 orders',choices:['orders = 8','orders = "8"','orders == 8'],correct:0,why:'8 is an integer. Putting it in quotes creates a string instead.'},
+ {id:'var-3',topic:'Variables',prompt:'What will this program print?',code:'price = 12\nprint(price)',choices:['price','12','NameError'],correct:1,why:'print(price) shows the value stored in price, not the variable name.'},
+ {id:'def-1',topic:'Functions · def',prompt:'Which line correctly begins a function?',code:'# A function that calculates a discount',choices:['def discount(price):','def discount(price)','class discount(price):'],correct:0,why:'A Python function starts with def, then parameters in parentheses, then a colon.'},
+ {id:'def-2',topic:'Functions · def',prompt:'What should the function send back to the caller?',code:'def double(value):\n    ______',choices:['print(value * 2)','return value * 2','value == 2'],correct:1,why:'return passes the calculated value back. print() only displays it.'},
+ {id:'def-3',topic:'Functions · def',prompt:'What is the output?',code:'def add_one(number):\n    return number + 1\nprint(add_one(4))',choices:['4','5','None'],correct:1,why:'4 is passed into number; the function returns 5 and print displays it.'},
+ {id:'class-1',topic:'Classes · class',prompt:'Which statement creates an Employee class?',code:'# Start a blueprint for employee objects',choices:['def Employee:','class Employee:','Employee = class'],correct:1,why:'Use class Name: to define a class. Classes are blueprints for objects.'},
+ {id:'class-2',topic:'Classes · class',prompt:'Which line saves the name on the current object?',code:'class Employee:\n    def __init__(self, name):\n        ______',choices:['self.name = name','name == self','return name = self'],correct:0,why:'self.name is an attribute saved on that specific object.'},
+ {id:'class-3',topic:'Classes · class',prompt:'Which line starts a constructor inside a class?',code:'class Pet:\n    ______',choices:['def init(name):','def __init__(self, name):','class __init__():'],correct:1,why:'__init__ initializes an object, and the instance is the first parameter, self.'}
+];
+const officeQuestionIds=new Set(OFFICE_QUIZ.map(q=>q.id));
+let officePracticeSolved=new Set(Array.isArray(saved.officePracticeSolved)?saved.officePracticeSolved.filter(id=>officeQuestionIds.has(id)):[]);
+let officePlantWatered=Number.isInteger(saved.officePlantWatered)?Math.min(9999,Math.max(0,saved.officePlantWatered)):0;
+let officeCatPets=Number.isInteger(saved.officeCatPets)?Math.min(9999,Math.max(0,saved.officeCatPets)):0;
+let officeFocusOn=!!saved.officeFocusOn;
+let officeCurrentQuestion=null;
+
+function sanitizeEmergencyActive(e){
+ if(!e||typeof e!=='object')return null;
+ const ticket=EMERGENCY_TICKETS.find(t=>t.id===e.id);
+ if(!ticket)return null;
+ const allowed=new Set(ticket.choices.map(c=>c[0]));
+ const selected=Array.isArray(e.selected)?e.selected.filter(id=>allowed.has(id)).slice(0,2):[];
+ return {id:ticket.id,selected:[...new Set(selected)],mix:Array.isArray(e.mix)&&new Set(e.mix).size===ticket.choices.length&&e.mix.every(id=>allowed.has(id))?e.mix:ticket.choices.map(c=>c[0]),feedback:''};
+}
+let emergencyActive=sanitizeEmergencyActive(saved.emergencyActive);
+let emergencyNextAt=Infinity;
+let emergencyLastId=emergencyActive?.id||null;
+let emergencyLastAt=0;
+const clientRequestIds=new Set(CLIENT_REQUESTS.map(m=>m.id));
+let clientCompleted=new Set(Array.isArray(saved.clientCompleted)?saved.clientCompleted.filter(id=>clientRequestIds.has(id)):[]);
+function sanitizeClientActive(data){
+ if(!data||typeof data!=='object')return null;
+ const mission=CLIENT_REQUESTS.find(m=>m.id===data.id);if(!mission)return null;
+ const ids=mission.choices.map(b=>b[0]);
+ const order=Array.isArray(data.order)&&data.order.length===ids.length&&new Set(data.order).size===ids.length&&data.order.every(id=>ids.includes(id))?data.order:ids;
+ const selected=Array.isArray(data.selected)?data.selected.filter((id,i,a)=>ids.includes(id)&&a.indexOf(id)===i).slice(0,2):[];
+ return {id:mission.id,selected,order,stage:data.stage==='code'?'code':'offer',questionAsked:!!data.questionAsked,feedback:''};
+}
+let clientActive=sanitizeClientActive(saved.clientActive);
+let clientNextAt=Infinity;
+function activeClient(){return CLIENT_REQUESTS.find(m=>m.id===clientActive?.id)||null;}
+
+function emergencyTicket(){return EMERGENCY_TICKETS.find(t=>t.id===emergencyActive?.id)||null}
+
+function saveProgress(){
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify({app:'python-freelancer',version:9,cash,completed:[...completed],owned:[...owned],purchasedHints,avatar:pickedAvatar,drafts,failures,tried,lastJob,emergencySolved,emergencyDismissed,emergencyMotionOff,emergencyActive,officePracticeSolved:[...officePracticeSolved],officePlantWatered,officeCatPets,officeFocusOn,clientCompleted:[...clientCompleted],clientActive}))}catch(e){/* Private browsing may disable storage. */}
+}
+function saveDraft(){
+ if(!Array.isArray(mixHistory)||mixCursor<0)return;
+ mixHistory[mixCursor]={ids:availableBlocks.map(([id])=>id),chosen:[...chosen]};
+ drafts[current]={mixes:mixHistory.map(m=>({ids:[...m.ids],chosen:[...m.chosen]})),cursor:mixCursor};
+ lastJob=current;saveProgress();updateResume();
+}
+function resumeTarget(){
+ if(lastJob!==null&&!completed.has(lastJob))return lastJob;
+ return Object.keys(drafts).map(Number).reverse().find(i=>!completed.has(i)&&Number.isInteger(i)&&i>=0&&i<jobs.length)??null;
+}
+function updateResume(){const b=document.getElementById('resumeBtn');if(b)b.classList.toggle('hide',resumeTarget()===null);}
+
+const $=id=>document.getElementById(id);
+function progressMessage(msg,error=false){const el=$('saveStatus');el.textContent=msg;el.style.color=error?'#ffbead':'#b6f8db';}
+function openProgress(){$('progressOverlay').classList.remove('hide');progressMessage('Your game saves automatically after each edit or purchase.');}
+function closeProgress(){$('progressOverlay').classList.add('hide');}
+function sanitizeImport(raw){
+ if(!raw||typeof raw!=='object'||(!Array.isArray(raw.completed)&&raw.app!=='python-freelancer'))throw Error('This is not a Python Freelancer save file.');
+ const clean={app:'python-freelancer',version:8,cash:Number.isFinite(raw.cash)?Math.min(10000000,Math.max(0,Math.floor(raw.cash))):0,
+ completed:Array.isArray(raw.completed)?raw.completed.filter(v=>Number.isInteger(v)&&v>=0&&v<jobs.length):[],
+ owned:Array.isArray(raw.owned)?raw.owned.filter(v=>validIds.has(v)):[],
+ avatar:['🧑🏽‍💻','👩🏻‍💻','👨🏿‍💻','👩🏽‍💻'].includes(raw.avatar)?raw.avatar:'🧑🏽‍💻',
+ lastJob:Number.isInteger(raw.lastJob)&&raw.lastJob>=0&&raw.lastJob<jobs.length?raw.lastJob:null,
+ purchasedHints:{},drafts:{},failures:{},tried:{},emergencySolved:Number.isInteger(raw.emergencySolved)?Math.min(10000,Math.max(0,raw.emergencySolved)):0,emergencyDismissed:Number.isInteger(raw.emergencyDismissed)?Math.min(10000,Math.max(0,raw.emergencyDismissed)):0,emergencyMotionOff:!!raw.emergencyMotionOff,emergencyActive:sanitizeEmergencyActive(raw.emergencyActive),officePracticeSolved:Array.isArray(raw.officePracticeSolved)?raw.officePracticeSolved.filter(id=>officeQuestionIds.has(id)):[],officePlantWatered:Number.isInteger(raw.officePlantWatered)?Math.min(9999,Math.max(0,raw.officePlantWatered)):0,officeCatPets:Number.isInteger(raw.officeCatPets)?Math.min(9999,Math.max(0,raw.officeCatPets)):0,officeFocusOn:!!raw.officeFocusOn,clientCompleted:Array.isArray(raw.clientCompleted)?raw.clientCompleted.filter(id=>clientRequestIds.has(id)):[],clientActive:sanitizeClientActive(raw.clientActive)};
+ for(const [i,v] of Object.entries(raw.purchasedHints||{}))if(/^\d+$/.test(i)&&Number(i)<jobs.length&&Array.isArray(v))clean.purchasedHints[i]=v.filter(k=>k==='nudge'||k==='debug');
+ for(const [i,v] of Object.entries(raw.failures||{}))if(/^\d+$/.test(i)&&Number(i)<jobs.length&&Number.isInteger(v))clean.failures[i]=Math.min(100,Math.max(0,v));
+ for(const [i,v] of Object.entries(raw.tried||{}))if(/^\d+$/.test(i)&&Number(i)<jobs.length&&Array.isArray(v))clean.tried[i]=v.filter(k=>typeof k==='string'&&k.length<500).slice(-100);
+ for(const [i,d] of Object.entries(raw.drafts||{})){
+  if(!/^\d+$/.test(i)||Number(i)>=jobs.length||!d||!Array.isArray(d.mixes))continue;
+  const allowed=new Set(jobs[Number(i)].blocks.map(([id])=>id));
+  const mixes=d.mixes.slice(-12).filter(m=>m&&Array.isArray(m.ids)&&m.ids.length>=jobs[Number(i)].answer.length&&m.ids.length<=jobs[Number(i)].blocks.length&&new Set(m.ids).size===m.ids.length&&m.ids.every(id=>allowed.has(id)))
+   .map(m=>({ids:m.ids,chosen:Array.isArray(m.chosen)?m.chosen.filter(id=>allowed.has(id)&&m.ids.includes(id)).slice(0,m.ids.length):[]}));
+  if(mixes.length)clean.drafts[i]={mixes,cursor:Number.isInteger(d.cursor)?Math.min(mixes.length-1,Math.max(0,d.cursor)):mixes.length-1};
+ }
+ return clean;
+}
+function applyImported(raw){
+ const data=sanitizeImport(raw);
+ cash=data.cash;completed=new Set(data.completed);owned=new Set(data.owned);purchasedHints=data.purchasedHints;
+ failures=data.failures;tried=data.tried;drafts=data.drafts;lastJob=data.lastJob;pickedAvatar=data.avatar;
+ emergencySolved=data.emergencySolved;emergencyDismissed=data.emergencyDismissed;emergencyMotionOff=data.emergencyMotionOff;emergencyActive=data.emergencyActive;officePracticeSolved=new Set(data.officePracticeSolved);officePlantWatered=data.officePlantWatered;officeCatPets=data.officeCatPets;officeFocusOn=data.officeFocusOn;clientCompleted=new Set(data.clientCompleted);clientActive=data.clientActive;clientNextAt=Infinity;clientSyncScene();if(!clientActive)clientSchedule(false);officeSyncVisuals();emergencyNextAt=Infinity;emergencySyncMotion();emergencyUpdateInbox();if(!emergencyActive)emergencySchedule(false);
+ officeCloseActivity();$('avatar').textContent=pickedAvatar;document.querySelectorAll('.avatar-choice').forEach(b=>{const on=b.dataset.avatar===pickedAvatar;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+ saveProgress();applyOfficeUpgrades();hud();market();updateResume();
+}
+$('progressBtn').onclick=openProgress;
+$('closeProgress').onclick=closeProgress;
+$('progressOverlay').addEventListener('click',e=>{if(e.target===$('progressOverlay'))closeProgress()});
+$('saveNow').onclick=()=>{saveDraft();saveProgress();progressMessage('✓ Progress saved on this browser.');};
+$('exportSave').onclick=()=>{
+ saveDraft();saveProgress();const payload=JSON.stringify(readSave(),null,2);
+ const blob=new Blob([payload],{type:'application/json'});const url=URL.createObjectURL(blob);
+ const anchor=document.createElement('a');anchor.href=url;anchor.download='python-freelancer-progress.json';document.body.append(anchor);anchor.click();anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);progressMessage('✓ Progress file downloaded. Keep it to transfer your game to another device.');
+};
+$('importSave').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{if(file.size>2000000)throw Error('That file is too large.');const text=await file.text();const data=JSON.parse(text);
+ if(!confirm('Replace your current browser progress with the imported save?'))return;
+ applyImported(data);progressMessage('✓ Save imported! Your contracts, money, and upgrades are restored.');
+ }catch(err){progressMessage('Could not import: '+err.message,true)}finally{e.target.value=''}
+});
+$('guideBtn').onclick=()=>openHelp('variables');
+$('helpClose').onclick=closeHelp;
+$('helpGotIt').onclick=closeHelp;
+$('helpOverlay').addEventListener('click',e=>{if(e.target===$('helpOverlay'))closeHelp()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeHelp();closeProgress();}});
+function show(id){['officePanel','market','contract','shop'].forEach(k=>$(k).classList.toggle('hide',k!==id));if(id==='officePanel'||id==='market')setTimeout(emergencyTick,500);if(id==='officePanel')setTimeout(clientTick,700)}
+function hud(){
+ $('cash').textContent='$'+cash;
+ $('shopCash').textContent='$'+cash;
+ $('hintCash').textContent='$'+cash;
+ $('mastered').textContent=['Variables','Functions · def','Classes · class'].filter(skill=>jobs.filter(j=>j.skill===skill).every(j=>completed.has(jobs.indexOf(j)))).length+'/3';
+ renderSkillProgress();$('done').textContent=completed.size;$('emergencyDone').textContent=String(emergencySolved);
+}
+
+function openShop(){
+ shopReturn=['officePanel','market','contract'].find(id=>!$(id).classList.contains('hide'))||'officePanel';
+ show('shop');renderShop();
+ $('shopFeedback').textContent='';$('shopFeedback').className='shop-feedback hide';
+}
+function backFromShop(){show(shopReturn);if(shopReturn==='contract')renderHints();}
+function shopMessage(message,ok){const f=$('shopFeedback');f.textContent=message;f.className='shop-feedback '+(ok?'success':'error')}
+function applyOfficeUpgrades(){
+ SHOP_ITEMS.forEach(item=>$(item.officeId).classList.toggle('visible',owned.has(item.id)));if(typeof updateTarget==='function')updateTarget();
+}
+function renderShop(){
+ $('shopCash').textContent='$'+cash;
+ $('shopItems').replaceChildren();
+ SHOP_ITEMS.forEach(item=>{
+  const card=document.createElement('article');card.className='shop-item'+(owned.has(item.id)?' owned':'');
+  const head=document.createElement('div');head.className='shop-item-head';
+  const icon=document.createElement('div');icon.className='shop-icon';icon.textContent=item.emoji;
+  const label=document.createElement('div');const title=document.createElement('h3');title.textContent=item.title;
+  const price=document.createElement('div');price.className='shop-price';price.textContent=owned.has(item.id)?'✓ Purchased':'$'+item.cost;
+  label.append(title,price);head.append(icon,label);
+  const desc=document.createElement('p');desc.textContent=item.desc;
+  const buy=document.createElement('button');buy.type='button';
+  buy.textContent=owned.has(item.id)?'✓ In your office':cash<item.cost?'Need $'+(item.cost-cash)+' more':'Buy for $'+item.cost;
+  buy.disabled=owned.has(item.id)||cash<item.cost;
+  buy.onclick=()=>buyUpgrade(item.id);
+  card.append(head,desc,buy);$('shopItems').append(card);
+ });
+}
+function buyUpgrade(id){
+ const item=SHOP_ITEMS.find(item=>item.id===id);
+ if(!item||owned.has(id))return;
+ if(cash<item.cost){shopMessage('Complete more coding contracts to afford '+item.title+'.',false);return}
+ cash-=item.cost;owned.add(id);saveProgress();hud();applyOfficeUpgrades();renderShop();
+ shopMessage('🎉 Purchased '+item.title+' for $'+item.cost+'! Return to your office to see it. Balance: $'+cash+'.',true);
+}
+function ownsHint(kind){return (purchasedHints[current]||[]).includes(kind)}
+function renderHints(){
+ $('hintCash').textContent='$'+cash;
+ for(const [kind,id,name] of [['nudge','hintNudge','Strategy hint'],['debug','hintDebug','Debug coach']]){
+  const b=$(id);const has=ownsHint(kind);
+  b.textContent=(kind==='nudge'?'💡 ':'🔍 ')+name+(has?' · View free':' · $'+HINT_COST[kind]);
+  b.classList.toggle('owned-hint',has);
+  // Keep buttons enabled so low balance attempts get clear instructions.
+ }
+}
+function diagnoseChosen(){
+ const job=jobs[current],answer=job.answer;
+ if(job.track==='booster'){
+  const wrong=chosen.find(id=>!answer.includes(id));
+  if(wrong){const code=new Map(job.blocks).get(wrong)||'';return 'Inspect this line: '+code.trim()+'\nCompare its keywords, operators, indentation and naming against the client requirement. Open the free ⓘ guide for this PCS topic.'}
+  if(chosen.length<answer.length)return 'You have '+chosen.length+' of '+answer.length+' required blocks. Re-read the client requirement and decide what statement is still missing.';
+  if(!solutionIsCorrect(job,chosen))return 'You have the required blocks, but their order matters. Place definitions before usage and indent code under its controlling line.';
+  return 'Your block structure meets this client requirement! Submit your solution.';
+ }
+
+ if(!chosen.length)return 'Start by identifying the pieces the client requires. Then select a first block; your coach can inspect it.';
+ const byId=new Map(job.blocks), wrong=chosen.find(id=>!answer.includes(id));
+ if(wrong){
+  const code=byId.get(wrong)||'';const line=chosen.indexOf(wrong)+1;
+  let issue='This statement does not match the client requirement. Check its variable names, operation, and placement.';
+  if(code.includes('=='))issue='The == operator compares two values; this job needs an assignment (=) at this point.';
+  else if(code.includes('def ')&&!code.trim().endsWith(':'))issue='A Python function declaration needs a colon (:) at the end.';
+  else if(code.startsWith('class ')&&!code.trim().endsWith(':'))issue='A Python class declaration needs a colon (:) at the end.';
+  else if(code.includes('def __init__(model)')||code.includes('def __init__(name)')||code.includes('def get_model()')||code.includes('def introduce()'))issue='Instance methods need self as their first parameter.';
+  else if(code.includes('def init(')||code.includes('def _init_('))issue='The constructor name must be exactly __init__, with two underscores on each side.';
+  else if(code.startsWith('print(')&&job.skill!=='Variables')issue='This contract needs to return a reusable result, not just print it.';
+  else if(code.trim().startsWith('return "')&&job.skill!=='Classes · class')issue='This returns text in quotation marks, not the value stored in a variable.';
+  else if(code.trim().startsWith('return ')&&job.skill==='Classes · class'&&!code.includes('self.'))issue='A method generally uses self to retrieve data stored on the current object.';
+  else if(!/^\s/.test(code)&&job.skill!=='Variables'&&!code.startsWith('def ')&&!code.startsWith('class '))issue='Statements inside a function or method need indentation.';
+  else if(code.includes(' = ')&&/\b(Alex|Air Runner)\b/.test(code)&&!code.includes('"'))issue='A string value such as a name must be enclosed in quotation marks.';
+  return 'Look at selected line '+line+': '+code.trim()+'\n🔍 '+issue;
+ }
+ if(chosen.length>answer.length)return 'Your program includes extra statements. Compare each line with the client requirements and remove unnecessary lines.';
+ if(chosen.length<answer.length){
+  const count=answer.filter(id=>chosen.includes(id)).length;
+  const partial=job.skill==='Variables'?'Check for both assignments and the required output.':job.skill==='Functions · def'?'Check for a function heading, an indented calculation, and a return.':'Check for a class heading, constructor, attribute assignment, method, and return.';
+  return 'You have '+count+' of '+answer.length+' required statement types. '+partial;
+ }
+ if(!solutionIsCorrect(job,chosen))return 'All required blocks are selected, but the order is off. Define things before using them; keep indented statements inside their function or method.';
+ return 'Your selected blocks meet the contract requirements! Use Check my solution to submit your work.';
+}
+function buyHint(kind){
+ if(!(kind in HINT_COST))return;
+ if(!ownsHint(kind)){
+  const cost=HINT_COST[kind];
+  if(cash<cost){const f=$('hintResult');f.textContent='💵 You need $'+(cost-cash)+' more for this coaching hint. Complete a contract to earn more, or use the free ⓘ Python Guide.';f.className='hint-result error';return}
+  cash-=cost;purchasedHints[current]??=[];purchasedHints[current].push(kind);saveProgress();hud();renderHints();
+ }
+ const f=$('hintResult');
+ f.textContent=(kind==='nudge'?'💡 Strategy Hint — '+jobs[current].brand+'\n'+jobs[current].nudge:'🔍 Debug Coach — '+jobs[current].brand+'\n'+diagnoseChosen())+'\n\n✓ This hint is now yours for this contract. You can reopen it without paying again.';
+ f.className='hint-result success';
+}
+$('shopBtn').onclick=openShop;
+$('officeShopBtn').onclick=openShop;
+$('backFromShop').onclick=backFromShop;
+$('hintNudge').onclick=()=>buyHint('nudge');
+$('hintDebug').onclick=()=>buyHint('debug');
+function renderPcsDomains(){
+ const domainIds=new Set();
+ for(const idx of completed){const j=jobs[idx];if(j)for(const id of j.pcs||[])domainIds.add(Number(id.split('.')[0]));}
+ $('pcsProgress').textContent=domainIds.size+'/10 domains practiced';
+ $('pcsDomains').replaceChildren();
+ PCS_DOMAINS.forEach(([id,title])=>{
+  const d=document.createElement('div');d.className='pcs-domain'+(domainIds.has(id)?' done':'');
+  const heading=document.createElement('strong');heading.textContent=id+'. '+title;
+  const status=document.createElement('span');status.className='pcs-status';status.textContent=domainIds.has(id)?'✓ Practiced':'○ Not practiced yet';
+  d.append(heading,status);$('pcsDomains').append(d);
+ });
+}
+function makeJobCard(j,i){
+ const d=document.createElement('div');d.className='job career-job';
+ const info=document.createElement('div');info.className='jobInfo';
+ const brand=document.createElement('div');brand.className='jobBrand';brand.textContent=j.brand+' · '+(j.track==='core'?'CAREER CONTRACT':'SKILL BOOSTER');
+ const title=document.createElement('b');title.textContent=j.title;
+ const skill=document.createElement('small');skill.className='skill';skill.textContent='Python focus: '+j.skill;
+ const desc=document.createElement('small');desc.className='description';desc.textContent=j.desc;
+ const tags=document.createElement('div');tags.className='pcs-objectives';
+ (j.pcs||[]).forEach(id=>{const tag=document.createElement('span');tag.className='pcs-pill'+(j.track==='booster'?' booster':'');tag.textContent='PCS '+id+' · '+(PCS_OBJECTIVES[id]||'Python practice');tags.append(tag)});
+ const reward=document.createElement('small');reward.className='reward';reward.textContent=completed.has(i)?'✓ Completed · $'+j.pay+' base':'Available payout: $'+rewardFor(i);
+ const b=document.createElement('button');b.textContent=completed.has(i)?'Practice again':'Accept job';b.onclick=()=>start(i);
+ info.append(brand,title,skill,desc,tags,reward);d.append(info,b);return d;
+}
+function market(){
+ show('market');$('jobs').replaceChildren();$('boosterJobs').replaceChildren();$('completedJobs').replaceChildren();
+ jobs.forEach((j,i)=>(completed.has(i)?$('completedJobs'):j.track==='booster'?$('boosterJobs'):$('jobs')).append(makeJobCard(j,i)));
+ $('completedCount').textContent='('+completed.size+')';renderPcsDomains();
+}
+
+/* Emergency missions run as simulated block-repair tests, never arbitrary Python execution. */
+function emergencySchedule(first=false){emergencyNextAt=Date.now()+(first?25000+Math.random()*28000:85000+Math.random()*65000)}
+function emergencyEligible(){
+ return $('intro').classList.contains('hide')&&!document.hidden&&
+ ($('officePanel').classList.contains('hide')===false||$('market').classList.contains('hide')===false)&&
+ $('helpOverlay').classList.contains('hide')&&$('progressOverlay').classList.contains('hide')&&$('emergencyOverlay').classList.contains('hide')&&$('officeOverlay').classList.contains('hide');
+}
+function emergencyTick(){
+ if(emergencyActive||!emergencyEligible()||Date.now()<emergencyNextAt)return;
+ emergencyNextAt=Infinity;
+ const choices=EMERGENCY_TICKETS.filter(e=>e.id!==emergencyLastId);
+ const ticket=choices[Math.floor(Math.random()*choices.length)];
+ emergencyLastId=ticket.id;
+ emergencyActive={id:ticket.id,selected:[],mix:shuffled(ticket.choices.map(c=>c[0])),feedback:''};
+ const first2=emergencyActive.mix.slice(0,2);
+ if(first2.every(id=>ticket.answer.includes(id))){
+  const idx=emergencyActive.mix.findIndex(id=>!ticket.answer.includes(id));
+  [emergencyActive.mix[0],emergencyActive.mix[idx]]=[emergencyActive.mix[idx],emergencyActive.mix[0]];
+ }
+ saveProgress();emergencyOpen();
+}
+function emergencySyncMotion(){
+ const off=emergencyMotionOff;
+ $('emergencyOverlay').classList.toggle('no-flash',off);
+ $('emergencyMotion').textContent=off?'Enable gentle lights':'Turn off flashing';
+ $('emergencyMotion').setAttribute('aria-pressed',String(off));
+}
+function emergencyUpdateInbox(){
+ const open=!!emergencyActive&&$('emergencyOverlay').classList.contains('hide');
+ $('emergencyInbox').classList.toggle('hide',!open);
+ const t=emergencyTicket();$('emergencyInboxLabel').textContent=t?t.skill+' · +$'+t.pay:'';
+ $('emergencyInboxBtn').disabled=!t;
+}
+function emergencyOpen(){
+ const t=emergencyTicket();if(!t)return;
+ $('emergencyTitle').textContent=t.title;
+ $('emergencySkill').textContent='Python focus: '+t.skill+'  ·  Bonus $'+t.pay;
+ $('emergencyBrief').textContent=t.brief;
+ $('emergencyBroken').textContent=t.broken;
+ $('emergencyReward').textContent='Repair the program to earn $'+t.pay+'. Wrong attempts do not reduce your pay. Choose Later to finish a regular contract first.';
+ $('emergencyConsole').textContent='Ready to test. Pick two code blocks in order.';
+ $('emergencyFeedback').className='emergency-feedback hide';
+ $('emergencyFeedback').textContent='';
+ $('emergencyOverlay').classList.remove('hide');
+ emergencySyncMotion();emergencyDraw();emergencyUpdateInbox();
+ $('emergencyMotion').focus();
+}
+function emergencyClose(later=true){
+ $('emergencyOverlay').classList.add('hide');
+ if(!later){emergencyActive=null;emergencyDismissed++;emergencySchedule(false);saveProgress()}
+ emergencyUpdateInbox();
+}
+function emergencyPreview(){
+ const t=emergencyTicket();if(!t)return '';
+ const byId=new Map(t.choices.map(a=>[a[0],a[1]]));
+ return [t.prefix,byId.get(emergencyActive.selected[0])||'# ? fix broken line 1',t.middle,byId.get(emergencyActive.selected[1])||'# ? fix broken line 2',t.suffix].filter(Boolean).join('\n');
+}
+function emergencyDraw(){
+ const t=emergencyTicket();if(!t)return;
+ const choices=$('emergencyChoices');choices.replaceChildren();
+ for(const id of emergencyActive.mix){
+  const item=t.choices.find(a=>a[0]===id);
+  const b=document.createElement('button');b.type='button';b.className='emergency-option';b.textContent=item[1];
+  b.disabled=emergencyActive.selected.includes(id)||emergencyActive.selected.length>=2;
+  b.onclick=()=>{emergencyActive.selected.push(id);emergencyDraw();saveProgress()};
+  choices.append(b);
+ }
+ const selected=$('emergencySelected');selected.replaceChildren();
+ if(!emergencyActive.selected.length){const msg=document.createElement('span');msg.className='emergency-empty';msg.textContent='Select the two replacement blocks in order.';selected.append(msg)}
+ emergencyActive.selected.forEach((id,i)=>{
+  const item=t.choices.find(a=>a[0]===id);
+  const b=document.createElement('button');b.type='button';b.title='Remove replacement line '+(i+1);b.textContent=(i+1)+'. '+item[1]+' ×';
+  b.onclick=()=>{emergencyActive.selected.splice(i,1);emergencyDraw();saveProgress()};selected.append(b);
+ });
+ $('emergencyPreview').textContent=emergencyPreview();
+ $('emergencyTest').disabled=emergencyActive.selected.length!==2;
+}
+function emergencyTest(){
+ const t=emergencyTicket();if(!t||emergencyActive.selected.length!==2)return;
+ const correct=t.answer.every((id,i)=>emergencyActive.selected[i]===id);
+ const box=$('emergencyFeedback');box.className='emergency-feedback'+(correct?' ok':'');
+ if(correct){
+  cash+=t.pay;emergencySolved++;emergencyLastAt=Date.now();
+  $('emergencyConsole').textContent='>>> python urgent_fix.py   [simulated]\n'+t.output+'\n\n✓ Client test passed. Incident resolved!';
+  box.textContent='✅ Emergency resolved! +$'+t.pay+' added to your wallet.\n'+t.explain;
+  emergencyActive=null;saveProgress();hud();
+  $('emergencyTest').disabled=true;
+  $('emergencyDismiss').textContent='Back to game';
+  $('emergencyLater').textContent='Continue playing';
+  // Keep success visible until the learner closes it.
+  $('emergencyDismiss').onclick=emergencyFinish;
+  $('emergencyLater').onclick=emergencyFinish;
+  $('emergencyChoices').querySelectorAll('button').forEach(b=>b.disabled=true);
+  $('emergencySelected').querySelectorAll('button').forEach(b=>b.disabled=true);
+ }else{
+  const n=t.answer.findIndex((v,i)=>v!==emergencyActive.selected[i]);
+  const item=t.choices.find(a=>a[0]===emergencyActive.selected[n]);
+  const error=(item&&item[2])||'AssertionError';
+  const msg=(item&&item[3])||'Repair blocks are in the wrong order. Check the client requirements.';
+  const lineNum=(t.prefix?t.prefix.split('\n').length+1:1)+(n===1?1+(t.middle?t.middle.split('\n').length:0):0);
+  $('emergencyConsole').textContent='Traceback (simulated test):\n  File "urgent_fix.py", line '+lineNum+'\n    '+(item?.[1]||'# missing code').trim()+'\n'+error+': '+msg+'\n\nExpected result: '+t.output;
+  box.textContent='⚠ '+error+': '+msg+'\nTry removing the incorrect block and testing again. Your bonus stays at $'+t.pay+'.';
+ }
+}
+function emergencyFinish(){
+ $('emergencyOverlay').classList.add('hide');
+ $('emergencyDismiss').textContent='Dismiss ticket';$('emergencyLater').textContent='Later';
+ $('emergencyDismiss').onclick=()=>emergencyClose(false);$('emergencyLater').onclick=()=>emergencyClose(true);
+ emergencySchedule(false);emergencyUpdateInbox();
+}
+$('emergencyMotion').onclick=()=>{emergencyMotionOff=!emergencyMotionOff;emergencySyncMotion();saveProgress()};
+$('emergencyLater').onclick=()=>emergencyClose(true);
+$('emergencyDismiss').onclick=()=>emergencyClose(false);
+$('emergencyInboxBtn').onclick=emergencyOpen;
+$('emergencyTest').onclick=emergencyTest;
+$('emergencyOverlay').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(emergencyActive)emergencyClose(true);else emergencyFinish()}});
+setInterval(emergencyTick,1800);
+
+// Fisher–Yates: new randomized order on every new attempt, never whenever a block is clicked.
+function shuffled(items){
+ const result=items.slice();
+ for(let i=result.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[result[i],result[k]]=[result[k],result[i]];}
+ return result;
+}
+function createBlockMix(job){
+ const correctIds=new Set(job.answer);
+ const correct=job.blocks.filter(([id])=>correctIds.has(id));
+ const distractors=shuffled(job.blocks.filter(([id])=>!correctIds.has(id))).slice(0,7);
+ let mixed=shuffled([...correct,...distractors]);
+ // In particular, never let a student get the answer by taking the first N choices.
+ if(mixed.slice(0,job.answer.length).every(([id])=>correctIds.has(id))){
+  const firstWrong=mixed.findIndex(([id])=>!correctIds.has(id));
+  [mixed[0],mixed[firstWrong]]=[mixed[firstWrong],mixed[0]];
+ }
+ return mixed;
+}
+function rewardFor(i){const f=Math.max(0,Number(failures[i])||0);const steps=Math.max(0,f-2);return Math.round(jobs[i].pay*(1-Math.min(5,steps)*.1));}
+function renderPayment(){
+ const f=failures[current]||0,discount=Math.round((1-rewardFor(current)/jobs[current].pay)*100);
+ $('jobPay').textContent=completed.has(current)?'Practice mode · Reward already collected':'Current reward: $'+rewardFor(current)+' / $'+jobs[current].pay;
+ $('jobFails').textContent=f+' failed '+(f===1?'test':'tests');
+ $('penaltyInfo').textContent=completed.has(current)?'Practice is free and has no payout penalty':f<2?('After '+(2-f)+' more failed '+(2-f===1?'test':'tests')+', each new failed attempt reduces the reward by 10% (max 50%).'):discount>=50?'Maximum penalty reached (50% of original reward).':'Each further failed test reduces the reward by 10% (max 50%).';
+}
+function storeCurrentMix(){if(mixCursor>=0&&mixHistory[mixCursor])mixHistory[mixCursor]={ids:availableBlocks.map(([id])=>id),chosen:[...chosen]};}
+function useMix(index){
+ if(index<0||index>=mixHistory.length)return;
+ storeCurrentMix();mixCursor=index;
+ const entry=mixHistory[index];const byId=new Map(jobs[current].blocks);
+ availableBlocks=entry.ids.map(id=>[id,byId.get(id)]).filter(([,code])=>typeof code==='string');
+ chosen=entry.chosen.filter(id=>entry.ids.includes(id));
+ clearTestOutput();render();
+}
+function newMix(){
+ storeCurrentMix();
+ const ids=createBlockMix(jobs[current]).map(([id])=>id);
+ mixHistory.push({ids,chosen:[]});if(mixHistory.length>12)mixHistory.shift();
+ const newest=mixHistory.length-1;mixCursor=-1;mixNumber=mixHistory.length;
+ useMix(newest);
+}
+function restoreDraft(i){
+ const d=drafts[i],job=jobs[i],byId=new Map(job.blocks);
+ if(!d||!Array.isArray(d.mixes)||!d.mixes.length)return false;
+ mixHistory=d.mixes.slice(-12).map(m=>({ids:m.ids.filter(id=>byId.has(id)),chosen:m.chosen.filter(id=>byId.has(id)&&m.ids.includes(id))})).filter(m=>m.ids.length>=job.answer.length);
+ if(!mixHistory.length)return false;
+ mixCursor=-1;useMix(Math.min(mixHistory.length-1,Math.max(0,d.cursor||0)));return true;
+}
+function start(i){
+ if(!Number.isInteger(i)||i<0||i>=jobs.length)return;
+ current=i;mixNumber=0;mixHistory=[];mixCursor=-1;lastJob=i;
+ show('contract');
+ $('jobTitle').textContent=jobs[i].brand+' — '+jobs[i].title;
+ $('jobDesc').textContent=jobs[i].desc;
+ $('pcsContractFocus').textContent='🎓 PCS practice focus: '+jobs[i].pcs.map(id=>id+' '+(PCS_OBJECTIVES[id]||'')).join(' · ');
+ $('jobGoal').textContent=jobs[i].goal;
+ $('jobExpected').textContent=jobs[i].output;
+ if(!restoreDraft(i))newMix();
+ renderPayment();renderHints();window.scrollTo({top:0,behavior:'instant'});
+}
+function clearTestOutput(){
+ $('feedback').textContent='';$('feedback').className='feedback hide';
+ $('consoleOutput').textContent='Ready. Build a program and select Run & test code.';
+ $('errorReport').classList.add('hide');
+}
+function editChanged(){clearTestOutput();render();}
+function render(){
+ const j=jobs[current],byId=new Map(j.blocks);
+ $('mixStatus').textContent='🔀 Block mix '+(mixCursor+1)+' of '+mixHistory.length+' · '+availableBlocks.length+' choices';
+ $('previousMix').disabled=mixCursor<=0;$('nextMix').disabled=mixCursor>=mixHistory.length-1;
+ $('blocks').replaceChildren();
+ availableBlocks.forEach(([id,code])=>{
+  const wrap=document.createElement('div');wrap.className='block-row';
+  const b=document.createElement('button');b.className='block'+(chosen.includes(id)?' selected':'');
+  b.textContent=code;b.disabled=chosen.includes(id);b.type='button';
+  b.onclick=()=>{chosen.push(id);editChanged()};
+  const topic=keywordFor(code);
+  const help=document.createElement('button');help.className='block-info';help.textContent='ⓘ';
+  help.title='Learn: '+glossary[topic].name;help.setAttribute('aria-label','Explain '+glossary[topic].name);
+  help.onclick=()=>openHelp(topic);
+  wrap.append(b,help);$('blocks').append(wrap);
+ });
+ $('workspace').replaceChildren();
+ if(!chosen.length){const empty=document.createElement('div');empty.className='empty-workspace';empty.textContent='✨ Your code starts here. Find the right blocks!';$('workspace').append(empty)}
+ chosen.forEach((id,i)=>{
+  const line=document.createElement('div');line.className='line';
+  const t=document.createElement('span');t.textContent=(i+1)+'. '+byId.get(id);
+  const actions=document.createElement('div');actions.className='line-actions';
+  const up=document.createElement('button');up.className='move-code';up.textContent='↑';up.title='Move this block up';up.setAttribute('aria-label','Move block '+(i+1)+' up');up.disabled=i===0;
+  up.onclick=()=>{[chosen[i-1],chosen[i]]=[chosen[i],chosen[i-1]];editChanged()};
+  const down=document.createElement('button');down.className='move-code';down.textContent='↓';down.title='Move this block down';down.setAttribute('aria-label','Move block '+(i+1)+' down');down.disabled=i===chosen.length-1;
+  down.onclick=()=>{[chosen[i+1],chosen[i]]=[chosen[i],chosen[i+1]];editChanged()};
+  const del=document.createElement('button');del.textContent='×';del.title='Remove this block';del.setAttribute('aria-label','Remove block '+(i+1));
+  del.onclick=()=>{chosen.splice(i,1);editChanged()};
+  actions.append(up,down,del);line.append(t,actions);$('workspace').append(line);
+ });
+ $('python').textContent=chosen.map(id=>byId.get(id)).join('\n')||'# Your Python code appears here';
+ renderKeywords();saveDraft();
+}
+// The challenge tests its selected code blocks against an intended program structure.
+// Independent variable assignments are allowed in either order.
+function solutionIsCorrect(job,ids){
+ if(ids.length!==job.answer.length)return false;
+ if(job.skill==='Variables'){
+  return ids.at(-1)===job.answer.at(-1)&&ids.slice(0,-1).every(id=>job.answer.slice(0,-1).includes(id))&&new Set(ids).size===ids.length;
+ }
+ return ids.every((id,i)=>id===job.answer[i]);
+}
+function feedbackHint(job){
+ const correctIds=new Set(job.answer);
+ const wrong=chosen.filter(id=>!correctIds.has(id));
+ if(wrong.length)return job.track==='booster'?'A selected block conflicts with this PCS topic or the client specification. Inspect exact syntax, operators, names and indentation.':'At least one chosen block has a Python mistake or does not match the client requirement. Check = versus ==, quotes, names, parameters, self, and indentation.';
+ if(chosen.length<job.answer.length)return 'Your program is missing a needed statement. Check the client requirement, then decide what the program must define, calculate, store, or return.';
+ if(chosen.length>job.answer.length)return 'Your program contains too many statements. Remove lines that the client did not ask for.';
+ return 'You have the right statements, but the order matters. Check which definitions must come first and whether return belongs inside its function or method.';
+}
+$('reshuffle').onclick=newMix;
+$('previousMix').onclick=()=>useMix(mixCursor-1);
+$('nextMix').onclick=()=>useMix(mixCursor+1);
+function errorDetails(job,ids){
+ const lines=ids.map(id=>new Map(job.blocks).get(id)||'');
+ const wrongSet=new Set(job.answer);const firstWrong=ids.findIndex(id=>!wrongSet.has(id));
+ const fallbackLine=Math.max(1,firstWrong+1);
+ function issue(name,line,value,fix,type='Runtime error'){
+  return {name,line,value,fix,type};
+ }
+ if(!ids.length)return issue('IncompleteProgram',1,'There is no code to test.','Select code blocks to build the client program.','Incomplete code');
+ for(let k=0;k<lines.length;k++){
+  const line=lines[k],trim=line.trim();const at=k+1;
+  if(trim.startsWith('//'))return issue('SyntaxError',at,'Invalid syntax: Python comments begin with #, not //.','Change the comment to # ...','Syntax error');
+  if((/^(def|class|if|elif|for|while|except|with|else|try)\b/.test(trim))&&!trim.endsWith(':')&&!/^import/.test(trim))return issue('SyntaxError',at,'Expected a colon (:) at the end of the statement.','Use the block that ends in a colon.','Syntax error');
+  if(trim.includes('=>'))return issue('SyntaxError',at,'Invalid Python operator =>.','Use >= for greater than or equal.','Syntax error');
+  if(trim.startsWith('def ')&&/\b__init__\((?!self)/.test(trim))return issue('TypeError',at,'The instance method must accept self first.','Use __init__(self, ...) instead.');
+  if(trim.startsWith('def ')&&/\bdef (?:get_model|introduce|start)\(\)/.test(trim))return issue('TypeError',at,'An instance method was declared without self.','Use self as the first method parameter.');
+  if(/int\("price_text"\)/.test(trim))return issue('ValueError',at,'invalid literal for int() with base 10: \'price_text\'','Convert the price_text variable, without quotation marks.');
+  if(/int\("twenty"\)/.test(trim))return issue('ValueError',at,'invalid literal for int() with base 10: \'twenty\'','Pass a numeric string to int().');
+  if(/print\((?:view_name|viewer_name|shoe_model), (?:watchlist|stocks)\)/.test(trim)||/print\((?:issue|totals)\)/.test(trim))return issue('NameError',at,'name used in print() is not defined','Check exact variable spelling and capitalization.');
+  if(/= (?:Alex|Air Runner)$/.test(trim))return issue('NameError',at,'name is not defined: the string has no quotes','Wrap text values in quotation marks.');
+  if(/print\((?:viewer_name|shoe_model) \+ (?:watchlist_count|stock)\)/.test(trim))return issue('TypeError',at,'can only concatenate str (not "int") to str','Print separate values with a comma.');
+  if(trim.includes('price_text - 5'))return issue('TypeError',at,"unsupported operand type(s) for -: 'str' and 'int'",'Convert numeric text using int() first.');
+  if(/\bmath\.pi/.test(trim)&&!lines.some(l=>l.trim()==='import math'))return issue('NameError',at,"name 'math' is not defined",'Import math before using math.pi.');
+  if(/print\(order\["items"\]\)/.test(trim))return issue('KeyError',at,"'items'",'The key is "item", not "items".');
+  if(/print\(devices\[3\]\)/.test(trim))return issue('IndexError',at,'list index out of range','Remember indexing begins at zero.');
+  if(/\.add\("Laptop"\)/.test(trim))return issue('AttributeError',at,"'list' object has no attribute 'add'",'Use list.append() to add an item.');
+  const indent=line.match(/^ */)[0].length;
+  if(k===0&&indent>0)return issue('IndentationError',at,'unexpected indent','Start the program at the left edge.','Indentation error');
+  if(k>0&&lines[k-1].trim().endsWith(':')&&indent<=lines[k-1].match(/^ */)[0].length)return issue('IndentationError',at,'expected an indented block after a statement ending with :','Indent the statement inside that block.','Indentation error');
+ }
+ if(lines.some(l=>l.includes('result = 12 / 0'))&&!lines.some(l=>l.includes('except ZeroDivisionError:')))return issue('ZeroDivisionError',lines.findIndex(l=>l.includes('12 / 0'))+1,'division by zero','Catch ZeroDivisionError with an except clause.');
+ // A few common errors can be identified even without a full Python interpreter.
+ if(job.skill==='Variables'){
+  const defined=new Set(lines.map(line=>line.trim().match(/^([a-zA-Z_]\w*)\s*=(?!=)/)?.[1]).filter(Boolean));
+  for(let k=0;k<lines.length;k++){
+   const expr=lines[k].trim();const compared=expr.match(/^([a-zA-Z_]\w*)\s*==/);
+   if(compared&&!defined.has(compared[1]))return issue('NameError',k+1,"name '"+compared[1]+"' is not defined",'Use = to assign the variable before comparing it.');
+   const printed=expr.match(/^print\((.*)\)$/);
+   if(printed){
+    const names=printed[1].split(',').map(s=>s.trim()).filter(s=>/^[a-zA-Z_]\w*$/.test(s));
+    const missing=names.find(name=>!defined.has(name));
+    if(missing)return issue('NameError',k+1,"name '"+missing+"' is not defined",'Assign a value to '+missing+' before using it in print().');
+   }
+  }
+ }
+ if(lines.some(l=>/^\s*return\b/.test(l))&&!lines.some(l=>/^\s*def\s/.test(l)))return issue('SyntaxError',lines.findIndex(l=>/^\s*return\b/.test(l))+1,"'return' outside function",'Add the def statement and indent return inside the function.','Syntax error');
+ if(firstWrong>=0){const code=lines[firstWrong].trim();return issue('AssertionError',fallbackLine,'Client test failed: unexpected statement: '+code,'Compare this line with the exact client requirements. Your syntax may be valid, but the result does not match.','Test assertion');}
+ return issue('AssertionError',1,'Client test failed: required blocks are missing or in the wrong order.','Check the expected test result, order and indentation.','Test assertion');
+}
+function simpleOutput(lines){
+ const vars={};const messages=[];
+ for(const original of lines){const line=original.trim();
+  const assignment=line.match(/^([a-zA-Z_]\w*)\s*=\s*(?:"([^"]*)"|'([^']*)'|(-?\d+(?:\.\d+)?)|(True|False))$/);
+  if(assignment){vars[assignment[1]]=assignment[2]??assignment[3]??assignment[4]??assignment[5];continue}
+  const printed=line.match(/^print\(([^()]+)\)$/);
+  if(printed){const parts=printed[1].split(/,\s*/).map(s=>s.trim());
+   if(parts.every(v=>v in vars||/^"[^"]*"$/.test(v)||/^'[^']*'$/.test(v)||/^-?\d+$/.test(v))){messages.push(parts.map(v=>v in vars?vars[v]:/^['"]/.test(v)?v.slice(1,-1):v).join(' '));}}
+ }
+ return messages;
+}
+function printSimulation(ok,details){
+ const job=jobs[current];const lines=chosen.map(id=>new Map(job.blocks).get(id)||'');
+ if(ok){
+  let label=job.output,output=job.output;
+  if(job.output.includes('→')){const parts=job.output.split('→');label=parts[0].trim();output=parts.slice(1).join('→').trim();}
+  else if(job.output.startsWith('status.txt')){label='run client file test';output='Status saved\n[status.txt created with contents: Ready]';}
+  else{label='run client test';}
+  $('consoleOutput').textContent='>>> '+label+'\n'+output+'\n\n✓ All client tests passed.';
+  $('errorReport').classList.add('hide');return;
+ }
+ const observed=simpleOutput(lines),traceLine=Math.min(Math.max(1,details.line),lines.length);
+ $('consoleOutput').textContent=(observed.length?observed.join('\n')+'\n':'')+'Traceback (simulated, most recent call last):\n  File "client_contract.py", line '+traceLine+'\n    '+(lines[traceLine-1]||'# incomplete program').trim()+'\n'+details.name+': '+details.value+'\n\nExpected client result: '+job.output;
+ $('errorReport').classList.remove('hide');$('errorType').textContent=details.type;$('errorName').textContent=details.name;$('errorLine').textContent=String(details.line);
+ $('errorValue').textContent=details.value;$('errorFix').textContent=details.fix;
+}
+function test(){
+ const j=jobs[current],ok=solutionIsCorrect(j,chosen),f=$('feedback');
+ f.className='feedback '+(ok?'success':'error');
+ if(ok){
+  const first=!completed.has(current),payout=rewardFor(current);
+  if(first){completed.add(current);cash+=payout;saveProgress();hud();renderHints();if(!emergencyActive&&Date.now()-emergencyLastAt>50000&&Math.random()<.32)emergencyNextAt=Math.min(emergencyNextAt,Date.now()+3500)}
+  printSimulation(true,null);renderPayment();
+  f.textContent='🎉 Contract completed! '+(first?'You earned $'+payout+'. Your progress is saved.':'Practice completed — no duplicate payment.')+'\n'+j.explain+'\n↩ Use the Back to the marketplace button below to choose another job.';
+ }else{
+  const signature=chosen.join('|');tried[current]??=[];
+  const unique=!tried[current].includes(signature);
+  if(unique&&chosen.length&&!completed.has(current)){tried[current].push(signature);failures[current]=(failures[current]||0)+1;}
+  const diagnosis=errorDetails(j,chosen);
+  printSimulation(false,diagnosis);renderPayment();saveProgress();
+  f.textContent='🧠 '+(!chosen.length?'Add code blocks before testing — an empty program does not reduce your reward.':unique?'Debug this attempt!':'You have already tested this exact code. Edit it before trying again.')+'\n'+feedbackHint(j)+(completed.has(current)?'\nPractice mode — no penalties.':!unique?'\nNo additional payout penalty for an unchanged resubmission.':'\nCurrent payout: $'+rewardFor(current)+'.')+'\nReview the Console & Debug Report above for the error name, value, and suggested fix.';
+ }
+}
+
+/* V8.6 — Optional NPC visitors and client phone calls. Every mini contract is a guided simulation. */
+function clientSchedule(first=false){clientNextAt=Date.now()+(first?36000+Math.random()*22000:95000+Math.random()*55000);}
+function clientEligible(){return !clientActive&&!emergencyActive&&$('intro').classList.contains('hide')&&
+ !$('officePanel').classList.contains('hide')&&$('officeOverlay').classList.contains('hide')&&
+ $('emergencyOverlay').classList.contains('hide')&&$('helpOverlay').classList.contains('hide')&&$('progressOverlay').classList.contains('hide');}
+function clientPick(source){
+ const eligible=CLIENT_REQUESTS.filter(m=>m.source===source);
+ const newOnes=eligible.filter(m=>!clientCompleted.has(m.id));
+ const group=newOnes.length?newOnes:eligible;
+ return group[Math.floor(Math.random()*group.length)];
+}
+function clientCreate(source){
+ const mission=clientPick(source);if(!mission)return;
+ const order=shuffled(mission.choices.map(b=>b[0]));
+ clientActive={id:mission.id,selected:[],order,stage:'offer',questionAsked:false,feedback:''};
+ clientNextAt=Infinity;saveProgress();clientSyncScene();
+}
+function clientSyncScene(){
+ const mission=activeClient();
+ const visitor=mission?.source==='visitor',call=mission?.source==='phone';
+ $('officeVisitor').classList.toggle('hide',!visitor);
+ $('officeVisitorFace').textContent=visitor?mission.face:'🧑‍💼';
+ $('officeVisitorName').textContent=visitor?mission.person:'Visitor';
+ $('officePhone').classList.toggle('ringing',!!call);
+ const status=$('clientStatus');status.classList.toggle('active',!!mission);
+ status.textContent=mission?(visitor?'👋 '+mission.person+' is visiting! Walk over and press E, or click the visitor.':'📞 Incoming call from '+mission.person+'! Press E at the phone or click Client Line.'):
+  '📞 Client Line: call for a mini coding gig. Surprise visitors can also stop by!';
+ if(typeof updateTarget==='function'&&$('proximity'))updateTarget();
+}
+function clientTick(){
+ if(!clientEligible()||Date.now()<clientNextAt)return;
+ // A spontaneous visit or incoming phone call is signaled in the office, never a forced modal.
+ clientCreate(Math.random()<.55?'visitor':'phone');
+}
+function clientInteract(source){
+ if($('officePanel').classList.contains('hide')||!$('intro').classList.contains('hide')||
+  !$('emergencyOverlay').classList.contains('hide')||!$('officeOverlay').classList.contains('hide'))return;
+ if(!clientActive)clientCreate(source);
+ // Only one active client at a time; pending requests are never overwritten.
+ if(!clientActive)return;
+ const mission=activeClient();
+ officeOpen((mission.source==='phone'?'📞 Client Call':'👋 Walk-in Client')+' — '+mission.person);
+ clientDraw();
+}
+function clientDialogue(mission,message){
+ const row=officeEl('div',undefined,'client-dialogue');
+ row.append(officeEl('div',mission.face,'client-face'));
+ const text=officeEl('div');text.append(officeEl('div',mission.person+' · '+mission.skill,'client-name'),officeEl('div',message,'client-speech'));
+ row.append(text);$('officeActivityBody').append(row);
+}
+function clientDraw(){
+ const mission=activeClient();if(!mission)return;
+ const body=$('officeActivityBody');body.replaceChildren();
+ clientDialogue(mission,mission.greeting);
+ const reward=clientCompleted.has(mission.id)?'Practice again · No duplicate payment':'Bonus payout: $'+mission.pay;
+ body.append(officeEl('div',reward,clientCompleted.has(mission.id)?'client-replay':'client-pay'));
+ if(clientActive.stage==='offer'){
+  const note=officeEl('p','Client: '+mission.task,'client-brief');body.append(note);
+  if(clientActive.questionAsked)body.append(officeEl('div',mission.question+' Expected console: '+mission.expected,'office-response'));
+  const actions=officeActions();
+  officeButton(actions,'💬 Ask about the requirements',()=>{clientActive.questionAsked=true;clientDraw();saveProgress()});
+  officeButton(actions,'🧩 Accept coding request',()=>{clientActive.stage='code';clientActive.feedback='';clientDraw();saveProgress()},'primary');
+  officeButton(actions,'Maybe later',()=>{officeCloseActivity();saveProgress()});
+  officeButton(actions,'Decline request',()=>{clientActive=null;clientSchedule(false);clientSyncScene();saveProgress();officeCloseActivity()});
+  return;
+ }
+ body.append(officeEl('p','YOUR TASK · '+mission.task,'client-brief'));
+ body.append(officeEl('div','Expected output: '+mission.expected,'client-pay'));
+ const grid=officeEl('div',undefined,'client-coding');body.append(grid);
+ const choiceSide=officeEl('div'),programSide=officeEl('div');grid.append(choiceSide,programSide);
+ choiceSide.append(officeEl('h3','Choose two Python blocks, in order'));
+ const options=officeEl('div',undefined,'client-options');choiceSide.append(options);
+ const byId=new Map(mission.choices.map(c=>[c[0],c]));
+ for(const id of clientActive.order){
+  const data=byId.get(id);if(!data)continue;
+  const btn=officeEl('button',data[1]);btn.type='button';btn.disabled=clientActive.selected.includes(id)||clientActive.selected.length>=2;
+  btn.onclick=()=>{clientActive.selected.push(id);clientActive.feedback='';clientDraw();saveProgress()};options.append(btn);
+ }
+ programSide.append(officeEl('h3','Your Python script'));
+ const lines=[mission.prefix||'',byId.get(clientActive.selected[0])?.[1]||'# Select first line',mission.middle||'',byId.get(clientActive.selected[1])?.[1]||'# Select second line',mission.suffix||''].filter(Boolean);
+ programSide.append(officeEl('pre',lines.join('\n'),'client-code'));
+ const selections=officeActions();programSide.append(selections);
+ officeButton(selections,'↺ Undo last',()=>{clientActive.selected.pop();clientActive.feedback='';clientDraw();saveProgress()}).disabled=!clientActive.selected.length;
+ officeButton(selections,'Clear',()=>{clientActive.selected=[];clientActive.feedback='';clientDraw();saveProgress()}).disabled=!clientActive.selected.length;
+ programSide.append(officeEl('h3','Console / feedback'));
+ programSide.append(officeEl('pre',clientActive.feedback||'Ready to test your client code.\nChoose both lines and press Run.','client-console'));
+ const actions=officeActions();
+ officeButton(actions,'▶ Run client code',clientTest,'primary').disabled=clientActive.selected.length!==2;
+ officeButton(actions,'← Talk to client',()=>{clientActive.stage='offer';clientActive.feedback='';clientDraw();saveProgress()});
+ officeButton(actions,'Finish later',()=>{officeCloseActivity();saveProgress()});
+}
+function clientTest(){
+ const mission=activeClient();if(!mission||clientActive.selected.length!==2)return;
+ if(mission.answer.every((id,i)=>clientActive.selected[i]===id)){
+  const first=!clientCompleted.has(mission.id);if(first){clientCompleted.add(mission.id);cash+=mission.pay;hud();}
+  clientActive=null;clientSchedule(false);clientSyncScene();saveProgress();
+  const body=$('officeActivityBody');body.replaceChildren();
+  clientDialogue(mission,'That fixed it! Thanks for helping my business.');
+  body.append(officeEl('pre','>>> python client_request.py  [simulated]\n'+mission.expected+'\n\n✓ Client test passed.','client-console'));
+  body.append(officeEl('div','✓ '+(first?'Earned $'+mission.pay+' bonus!':'Practice complete; reward already claimed.')+' '+mission.why,'office-response positive'));
+  const actions=officeActions();officeButton(actions,'Return to office',officeCloseActivity,'primary');
+  officeButton(actions,'Browse contracts',()=>{officeCloseActivity();market()});
+  return;
+ }
+ const wrong=clientActive.selected.find((id,i)=>id!==mission.answer[i]);
+ const block=mission.choices.find(c=>c[0]===wrong);
+ const error=block?.[2]||'AssertionError';const message=block?.[3]||'The code did not meet the client requirements';
+ clientActive.feedback='Traceback (simulated client test):\n  File "client_request.py"\n'+error+': '+message+'\n\nExpected output: '+mission.expected+'\n\nHint: Check variable assignment (=), function returns, or object attributes.';
+ clientDraw();saveProgress();
+}
+setInterval(clientTick,2000);
+
+/* Interactive Office — quick practice does not replace main job completion. */
+const OFFICE_STATIONS=[
+ {id:'computer',name:'Freelance computer',x:66,y:75,r:12},
+  {id:'journal',name:'Career journal',x:12,y:70,r:12},
+  {id:'phone',name:'Client phone',x:40,y:24,r:15},
+  {id:'visitor',name:'Visiting client',x:47,y:69,r:12},
+ {id:'whiteboard',name:'Code Sprint whiteboard',x:84,y:27,r:15},
+ {id:'plant',name:'Office plant',x:91,y:58,r:13},
+ {id:'duck',name:'Programming Duck',x:23,y:77,r:12,owned:'duck'},
+ {id:'cat',name:'Coding Cat',x:36,y:77,r:11,owned:'cat'},
+ {id:'shelf',name:'Tech Bookshelf',x:94,y:35,r:11,owned:'shelf'},
+ {id:'coffee',name:'Espresso machine',x:87,y:74,r:10,owned:'coffee'},
+ {id:'headphones',name:'Headphones',x:84,y:59,r:10,owned:'headphones'},
+ {id:'console',name:'Game console',x:15,y:75,r:10,owned:'console'}
+];
+function officeSyncVisuals(){
+ const p=$('officePracticeStatus');if(p)p.textContent='🧩 Code Sprint '+officePracticeSolved.size+'/'+OFFICE_QUIZ.length+' practiced';
+ const o=document.querySelector('#officePanel .office');if(o)o.classList.toggle('focus-mode',officeFocusOn);
+}
+function officeClosest(){
+ const nearby=OFFICE_STATIONS.filter(s=>(s.id!=='visitor'||activeClient()?.source==='visitor')&&(!s.owned||owned.has(s.owned))&&Math.hypot(x-s.x,y-s.y)<=s.r).map(s=>({s,dist:Math.hypot(x-s.x,y-s.y)}));
+ nearby.sort((a,b)=>a.dist-b.dist);
+ return nearby.length?nearby[0].s:null;
+}
+function officeOpen(title){
+ if(!$('officePanel').classList.contains('hide')&&$('intro').classList.contains('hide')&&$('emergencyOverlay').classList.contains('hide')){
+  $('officeActivityTitle').textContent=title;
+  $('officeActivityBody').replaceChildren();$('officeOverlay').classList.remove('hide');$('officeClose').focus();
+ }
+}
+function officeCloseActivity(){
+ const open=!$('officeOverlay').classList.contains('hide');
+ $('officeOverlay').classList.add('hide');if(open)$('officePanel').focus?.();
+}
+function officeEl(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
+function officeButton(parent,text,handler,cls){const btn=officeEl('button',text,cls);btn.type='button';btn.onclick=handler;parent.append(btn);return btn}
+function officeInfo(text){$('officeActivityBody').append(officeEl('p',text,'muted'))}
+function officeActions(){const box=officeEl('div',undefined,'office-actions');$('officeActivityBody').append(box);return box}
+function officeRunWhiteboard(exclude){
+ officeOpen('🧠 Code Sprint — Python practice');if($('officeOverlay').classList.contains('hide'))return;
+ const remaining=OFFICE_QUIZ.filter(q=>!officePracticeSolved.has(q.id)&&q.id!==exclude);
+ const source=remaining.length?remaining:OFFICE_QUIZ.filter(q=>q.id!==exclude);
+ officeCurrentQuestion=source[Math.floor(Math.random()*source.length)]||OFFICE_QUIZ[0];
+ const q=officeCurrentQuestion,body=$('officeActivityBody');
+ body.append(officeEl('p',q.topic+' · '+officePracticeSolved.size+'/'+OFFICE_QUIZ.length+' solved','muted'));
+ body.append(officeEl('div',q.prompt,'office-quiz-question'));
+ body.append(officeEl('pre',q.code,'office-code'));
+ const answers=officeEl('div',undefined,'office-answers');body.append(answers);
+ const info=officeEl('div','','office-response hide');info.setAttribute('aria-live','polite');body.append(info);
+ const order=shuffled([0,1,2]);
+ order.forEach(i=>{
+  const btn=officeButton(answers,q.choices[i],()=>{
+   if(i!==q.correct){info.className='office-response';info.textContent='Not quite. Check the Python syntax or the value being used, then try again.';return}
+   const first=!officePracticeSolved.has(q.id);officePracticeSolved.add(q.id);saveProgress();officeSyncVisuals();
+   info.className='office-response positive';info.textContent='✓ Correct! '+q.why+(first?'  · Added to your practice record.':'  · Review complete.');
+   [...answers.querySelectorAll('button')].forEach(b=>b.disabled=true);btn.classList.add('right');
+   officeButton(officeActions(),'Next challenge →',()=>officeRunWhiteboard(q.id),'primary');
+  });
+ });
+ officeButton(officeActions(),'See my coding journal',()=>officeShowJournal());
+}
+function officeShowJournal(){
+ officeOpen('📓 My freelance journal');if($('officeOverlay').classList.contains('hide'))return;
+ officeInfo('Your coding career at a glance. Pick a skill to practice or continue an unfinished client job.');
+ const box=$('officeActivityBody');
+ for(const skill of ['Variables','Functions · def','Classes · class']){
+  const done=jobs.filter((j,i)=>j.track!=='booster'&&j.skill===skill&&completed.has(i)).length;
+  const tile=officeEl('div',undefined,'office-progress-card');tile.append(officeEl('strong',skill+' — '+done+'/2 main contracts'),officeEl('p',done>=2?'Core contracts completed!':'Keep practicing to build confidence.'));box.append(tile);
+ }
+ const practice=officeEl('div',undefined,'office-progress-card');practice.append(officeEl('strong','📞 Client requests completed: '+clientCompleted.size+'/'+CLIENT_REQUESTS.length+'  ·  🧠 Whiteboard: '+officePracticeSolved.size+'/'+OFFICE_QUIZ.length),officeEl('p','🚨 Emergency repairs: '+emergencySolved+'  ·  💵 Balance: $'+cash));box.append(practice);
+ const actions=officeActions();officeButton(actions,'🧩 Try a code sprint',()=>officeRunWhiteboard(),'primary');
+ const target=resumeTarget();if(target!==null)officeButton(actions,'↪ Resume '+jobs[target].title,()=>{officeCloseActivity();start(target)});
+ officeButton(actions,'💻 Browse freelance jobs',()=>{officeCloseActivity();market()});
+}
+function officeShowDuck(){
+ if(!owned.has('duck'))return;
+ officeOpen('🦆 Rubber Duck Debugging');if($('officeOverlay').classList.contains('hide'))return;
+ officeInfo('Explain your code to the duck, one step at a time. Start with one of these questions.');
+ const questions=[
+  ['Variables','Which variables are created? What values do they store? Did you use = for assignment or == for comparison?'],
+  ['Functions · def','Where is the def statement? What arguments go into the function? Does it return a result?'],
+  ['Classes · class','Where is class defined? What does __init__ initialize? Did you use self when storing attributes?'],
+  ['Debugging','Read the error name and line number. Which statement failed? What output did you expect instead?']
+ ];
+ const body=$('officeActivityBody'),speech=officeEl('div','Choose a question above.','office-response');
+ const actions=officeActions();questions.forEach(([title,copy])=>officeButton(actions,title,()=>{speech.textContent=copy}));
+ body.append(speech);
+ const target=resumeTarget();if(target!==null){
+  const draft=drafts[target],entry=draft?.mixes?.[draft.cursor];
+  if(entry&&entry.chosen.length){body.append(officeEl('h3','Your current draft: '+jobs[target].title));const byId=new Map(jobs[target].blocks);body.append(officeEl('pre',entry.chosen.map(id=>byId.get(id)||'').join('\n'),'office-code'))}
+  officeButton(officeActions(),'Return to unfinished job',()=>{officeCloseActivity();start(target)},'primary');
+ }
+}
+function officeShowPlant(){
+ officePlantWatered=Math.min(9999,officePlantWatered+1);saveProgress();
+ officeOpen('🪴 Plant break');if($('officeOverlay').classList.contains('hide'))return;
+ officeInfo('You watered the office plant. 🌿 Sometimes the best next debugging step is a short break.');
+ $('officeActivityBody').append(officeEl('div','Watering visits: '+officePlantWatered,'office-progress-card'));
+ officeButton(officeActions(),'Back to work',officeCloseActivity,'primary');
+}
+function officeShowCat(){
+ if(!owned.has('cat'))return;
+ officeCatPets=Math.min(9999,officeCatPets+1);saveProgress();
+ officeOpen('🐈 Coding cat');if($('officeOverlay').classList.contains('hide'))return;
+ officeInfo('Purr! Your coding companion is impressed by the effort you put into debugging.');
+ $('officeActivityBody').append(officeEl('div','Cat pets: '+officeCatPets,'office-progress-card'));
+ officeButton(officeActions(),'Back to work',officeCloseActivity,'primary');
+}
+function officeShowCoffee(){if(!owned.has('coffee'))return;officeOpen('☕ Coffee break');if($('officeOverlay').classList.contains('hide'))return;
+ officeInfo('Fresh espresso! Look at the problem again: what information goes in, what happens to it, and what output should come out?');
+ officeButton(officeActions(),'Back to work',officeCloseActivity,'primary')}
+function officeShowHeadphones(){if(!owned.has('headphones'))return;officeFocusOn=!officeFocusOn;officeSyncVisuals();saveProgress();officeOpen('🎧 Focus mode');if($('officeOverlay').classList.contains('hide'))return;
+ officeInfo(officeFocusOn?'Focus mode ON. Your office is a little calmer. Time to tackle that next Python challenge.':'Focus mode OFF. Your colorful office is back!');
+ officeButton(officeActions(),'Toggle focus mode',()=>officeShowHeadphones());officeButton(officeActions(),'Done',officeCloseActivity,'primary')}
+function officeShowBooks(){if(!owned.has('shelf'))return;officeOpen('📚 Python bookshelf');if($('officeOverlay').classList.contains('hide'))return;
+ officeInfo('Pick a Python term to review from your personal coding library.');
+ const actions=officeActions();[['variables','Variables'],['def','def'],['return','return'],['class','class'],['self','self'],['init','__init__']].forEach(([id,name])=>officeButton(actions,'ⓘ '+name,()=>{officeCloseActivity();openHelp(id)}));}
+function officeInteract(id){
+ if($('officePanel').classList.contains('hide')||!$('intro').classList.contains('hide')||!$('emergencyOverlay').classList.contains('hide')||!$('officeOverlay').classList.contains('hide'))return;
+ switch(id){case 'computer':market();break;case 'whiteboard':case 'console':if(id==='console'&&!owned.has('console'))return;officeRunWhiteboard();break;
+ case 'journal':officeShowJournal();break;case 'plant':officeShowPlant();break;case 'duck':officeShowDuck();break;case 'cat':officeShowCat();break;
+ case 'shelf':officeShowBooks();break;case 'coffee':officeShowCoffee();break;case 'headphones':officeShowHeadphones();break;
+ case 'phone':clientInteract('phone');break;case 'visitor':clientInteract('visitor');break;}
+}
+$('officeBoard').onclick=()=>officeInteract('whiteboard');$('officeJournal').onclick=()=>officeInteract('journal');
+$('officePhone').onclick=()=>officeInteract('phone');$('officeVisitor').onclick=()=>officeInteract('visitor');$('inviteVisitor').onclick=()=>clientInteract('visitor');
+$('officeComputer').onclick=()=>officeInteract('computer');$('officePlant').onclick=()=>officeInteract('plant');
+for(const [id,kind] of [['upgradeDuck','duck'],['upgradeCat','cat'],['upgradeShelf','shelf'],['upgradeCoffee','coffee'],['upgradeHeadphones','headphones'],['upgradeConsole','console']]){
+ const el=$(id);el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','Interact with '+kind);
+ el.addEventListener('click',()=>officeInteract(kind));
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();officeInteract(kind)}});
+}
+for(const id of ['officeComputer','officePlant'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$(id).click()}});
+$('officeClose').onclick=officeCloseActivity;$('officeOverlay').addEventListener('click',e=>{if(e.target===$('officeOverlay'))officeCloseActivity()});
+$('officeOverlay').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();officeCloseActivity()}});
+// The computer can be used from the clearly marked floor tile only.
+const target={x:66,y:75};
+function nearComputer(){return Math.hypot(x-target.x,y-target.y)<11}
+function move(dx,dy){x=Math.min(88,Math.max(3,x+dx));y=Math.min(78,Math.max(15,y+dy));$('avatar').style.left=x+'%';$('avatar').style.top=y+'%';updateTarget()}
+function updateTarget(){const close=nearComputer(),station=officeClosest();$('interactionTarget').classList.toggle('ready',close);$('proximity').textContent=station?'✨ Press E — '+station.name:'➡ Follow the yellow E marker for jobs, or explore the office objects';}
+function renderSkillProgress(){const names=['Variables','Functions · def','Classes · class'];$('skillProgress').innerHTML=names.map((name,i)=>{const num=jobs.filter((j,k)=>j.skill===name&&completed.has(k)).length;return '<div class="skill-track"><span>'+['🔤 Variables','⚙️ def functions','🏗️ Classes'][i]+'</span><strong>'+num+'/2 contracts'+(num===2?' ✓ Completed':'')+'</strong><div class="progress-rail"><div style="width:'+(num*50)+'%"></div></div></div>'}).join('')}
+let pickedAvatar=['🧑🏽‍💻','👩🏻‍💻','👨🏿‍💻','👩🏽‍💻'].includes(saved.avatar)?saved.avatar:'🧑🏽‍💻';
+document.querySelectorAll('.avatar-choice').forEach(b=>b.addEventListener('click',()=>{pickedAvatar=b.dataset.avatar;document.querySelectorAll('.avatar-choice').forEach(c=>{c.classList.toggle('active',c===b);c.setAttribute('aria-pressed',c===b?'true':'false')});$('avatar').textContent=pickedAvatar;saveProgress()}));
+document.querySelectorAll('.avatar-choice').forEach(b=>{const chosen=b.dataset.avatar===pickedAvatar;b.classList.toggle('active',chosen);b.setAttribute('aria-pressed',chosen?'true':'false')});
+$('avatar').textContent=pickedAvatar;applyOfficeUpgrades();officeSyncVisuals();clientSyncScene();updateTarget();document.addEventListener('keydown',e=>{if(!$('officePanel').classList.contains('hide')&&$('emergencyOverlay').classList.contains('hide')&&$('officeOverlay').classList.contains('hide')&&$('helpOverlay').classList.contains('hide')&&$('progressOverlay').classList.contains('hide')&&$('intro').classList.contains('hide')){if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;const k=e.key.toLowerCase();if(['arrowleft','a'].includes(k))move(-4,0);if(['arrowright','d'].includes(k))move(4,0);if(['arrowup','w'].includes(k))move(0,-4);if(['arrowdown','s'].includes(k))move(0,4);if(k==='e'){const station=officeClosest();if(station){e.preventDefault();officeInteract(station.id)}}if(['arrowleft','arrowright','arrowup','arrowdown'].includes(k))e.preventDefault()}});$('startGame').onclick=()=>{$('avatar').textContent=pickedAvatar;$('intro').classList.add('hide');show('officePanel');updateTarget();if(emergencyActive)emergencyOpen();else emergencySchedule(true);clientSyncScene();if(!clientActive)clientSchedule(true)};$('computerBtn').onclick=market;$('resumeBtn').onclick=()=>{const target=resumeTarget();if(target!==null)start(target)};$('backOffice').onclick=()=>show('officePanel');$('backMarket').onclick=market;$('backMarketBottom').onclick=market;$('reset').onclick=()=>{chosen=[];editChanged()};$('run').onclick=test;hud();updateResume();emergencySyncMotion();emergencyUpdateInbox();
+</script></body></html>
